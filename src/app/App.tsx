@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import pt from "../i18n/pt.json";
 import en from "../i18n/en.json";
@@ -9,6 +9,12 @@ import { profile } from "../content/profile";
 import { ContactLinks } from "../components/ContactLinks";
 import { ProfessionalTimeline } from "../components/ProfessionalTimeline";
 import "../styles/global.css";
+
+const WebkitCaseStudyPage = lazy(() =>
+  import("../features/projects/WebkitCaseStudyPage").then((module) => ({
+    default: module.WebkitCaseStudyPage,
+  })),
+);
 
 type Locale = "pt" | "en";
 type Copy = typeof pt;
@@ -153,7 +159,13 @@ export function App() {
             </Link>
           </section>
         ) : project ? (
-          <ProjectPage project={project} copy={copy.projects} locale={locale} />
+          project.kind === "webkit-case-study" ? (
+            <Suspense fallback={<section className="project-page section-wrap" aria-busy="true" />}>
+              <WebkitCaseStudyPage locale={locale} />
+            </Suspense>
+          ) : (
+            <ProjectPage project={project} copy={copy.projects} locale={locale} />
+          )
         ) : (
           <>
             <section id="home" className="hero section-wrap">

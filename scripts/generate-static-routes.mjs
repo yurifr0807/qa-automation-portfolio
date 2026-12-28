@@ -10,6 +10,8 @@ const routes = [
   "/en/",
   "/pt/projects/qa-automation-performance/",
   "/en/projects/qa-automation-performance/",
+  "/pt/projects/playwright-webkit-ci-cd/",
+  "/en/projects/playwright-webkit-ci-cd/",
   "/pt/projects/santiago-trip-2026/",
   "/en/projects/santiago-trip-2026/",
   "/pt/projects/big-data-quality/",

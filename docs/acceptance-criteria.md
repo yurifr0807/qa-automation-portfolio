@@ -30,3 +30,10 @@
 | F5-CA07 | Botões de currículo PT/EN não são renderizados sem PDFs revisados e aprovados | RF06, RF11 |
 | F5-CA08 | SEO PT/EN usa o nome e a especialidade confirmados | RF14 |
 | F5-CA09 | Identidade profissional mantém responsividade, temas, internacionalização e foco visível | RNF01, RNF02 |
+| F5.2.1-CA01 | Card e rota do estudo Playwright, WebKit & CI/CD aparecem em PT/EN e são identificados como caso real | RF15, RF16 |
+| F5.2.1-CA02 | A página apresenta resumo, contexto, problema, matriz de ambientes, timeline, hipóteses, tentativas, RCA, solução, validação, lições, prevenção e referências | RF15 |
+| F5.2.1-CA03 | Fatos confirmados, hipóteses e limitações são visualmente distinguíveis e não misturam Debian 13 com Ubuntu 24.04 | RF15 |
+| F5.2.1-CA04 | A matriz diferencia Playwright 1.56.1/1.57.0, 24 execuções originais, CI/CD #7 e a investigação assistida | RF15 |
+| F5.2.1-CA05 | A rota do estudo recarrega, preserva idioma/tema, não gera scroll horizontal em mobile e não solicita hosts externos em runtime | RF16, RNF01, RNF05 |
+| F5.2.1-CA06 | Os links dos issues #37766 e #43949 são acessíveis, identificáveis e permitidos pelo scanner de privacidade | RF15, RNF06 |
+| F5.2.1-CA07 | Trechos exibidos correspondem à configuração/workflow reais e não expõem tokens, caminhos pessoais ou traces brutos | RF15, RNF06 |

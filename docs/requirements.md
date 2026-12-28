@@ -26,6 +26,8 @@ Portfólio estático que comprova competência em QA Automation por estudos de c
 | RF12 | Formação confirmada e experiências pendentes representadas sem invenção |
 | RF13 | Habilidades organizadas por categoria, sem níveis arbitrários |
 | RF14 | Metadados SEO PT/EN refletem nome e especialidade confirmados |
+| RF15 | O estudo Playwright, WebKit & CI/CD apresenta fatos confirmados, hipóteses, limitações, evidências e referências técnicas em PT/EN |
+| RF16 | O estudo de caso possui rota compartilhável, card de projeto, timeline, matriz comparativa, snippets reais e navegação preservada |
 
 ## Requisitos não funcionais
 | ID | Descrição |

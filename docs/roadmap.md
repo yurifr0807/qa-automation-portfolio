@@ -125,11 +125,34 @@ Conclusão: a F4 está **pronta para revisão**. Todos os checks e evidências p
 
 ## F5 — Evolução Profissional
 
-### F5.1 — Identidade profissional (em implementação local)
+### F5.1 — Identidade profissional (concluída e integrada)
 
-Escopo autorizado: identidade profissional, apresentação objetiva, contatos confirmados, formação, timeline reutilizável, habilidades categorizadas, suporte condicional a currículo, SEO PT/EN, documentação e testes. A foto profissional e os currículos permanecem pendentes.
+Escopo entregue: identidade profissional, apresentação objetiva, contatos confirmados, formação, timeline reutilizável, habilidades categorizadas, suporte condicional a currículo, SEO PT/EN, documentação e testes. A F5.1 foi integrada à `main` pelo PR #1, merge commit `6c9ca17`, com CI/CD #9 aprovado. Currículos permanecem pendentes.
 
-F5.2, F5.3 e F5.4 não fazem parte desta etapa. A F5.1 não depende das evidências pendentes dos estudos de caso.
+F5.2.2, F5.2.3, F5.2.4, F5.3 e F5.4 não fazem parte desta etapa. A F5.1 não depende das evidências pendentes dos estudos de caso.
+
+### F5.2.1 — Playwright, WebKit & CI/CD (implementação local)
+
+Estudo de caso bilíngue sobre a investigação real da regressão de reload do WebKit. A página dedicada diferencia fatos confirmados, hipóteses e limitações, registra a matriz histórica de 8 cenários/24 execuções, mostra a timeline, tentativas, RCA, solução, validação e referências técnicas.
+
+#### Rastreabilidade F5.2.1
+
+- Histórico local: Playwright `1.56.1` antes de `ee61fbe`; runner GitHub Actions Ubuntu 24.04; alteração para `1.57.0`; configuração de um worker, traces `retain-on-failure` e evidência de upload no workflow.
+- Fatos fornecidos pelo proprietário: Windows aprovou 24/24; WebKit falhou no segundo `page.reload()`; CI/CD #7 foi aprovado após a atualização; execução local posterior registrou 24/24; investigação controlada assistida por IA em Debian 13 passou cinco repetições e oito cenários WebKit após a atualização.
+- Referências upstream: [Playwright #37766](https://github.com/microsoft/playwright/issues/37766) e [Playwright #43949](https://github.com/microsoft/playwright/issues/43949).
+- Limitação: a investigação assistida em Debian 13 é complementar e não representa o Ubuntu 24.04 do GitHub Actions. Traces brutos, logs, caminhos pessoais e dados internos não são publicados.
+
+#### Validação local da implementação F5.2.1
+
+- `npm run lint`: PASS.
+- `npm run typecheck`: PASS.
+- `npm run format:check`: PASS.
+- `npm test -- --reporter=dot`: PASS — 1 arquivo, 7 testes.
+- `npm run scan:privacy`: PASS — 23 arquivos verificados; issues #37766 e #43949 são as únicas novas URLs aprovadas.
+- `npm run build`: PASS — bundle principal de 246,09 kB e chunk do estudo de 22,62 kB; ambos abaixo de 256.000 bytes; 12 rotas estáticas geradas.
+- Lighthouse final: PT performance 96, acessibilidade 100, LCP 2,53 s, CLS 0; EN performance 94, acessibilidade 100, LCP 2,48 s, CLS 0; INP `n/a` no laboratório.
+- E2E: 33 casos iniciados em um worker. Chromium percorreu os 11 cenários sem saída de falha; Firefox falhou na criação de página/contexto com `TypeError: browserContext.newPage ... _page`; WebKit excedeu 30 s na criação de `page`. Traces foram preservados em `test-results/`; o processo também ficou preso no teardown local, portanto não é declarado como suíte completa aprovada.
+- Validação visual: rota PT/EN conferida em desktop e mobile, temas claro/escuro alternados, tabela/timeline/referências visíveis e viewport mobile sem overflow horizontal (`375px` de conteúdo em viewport de `390px`).
 
 #### Evidências locais da implementação
 

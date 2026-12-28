@@ -73,6 +73,11 @@
   "projects": {
     "qaAutomation": "QA Automation & Performance",
     "qaAutomationSummary": "Estudo demonstrativo de automação web e performance com dados sintéticos.",
+    "webkitCiCd": "Playwright, WebKit & CI/CD",
+    "webkitCiCdSummary": "Caso real sobre a investigação de uma regressão do WebKit no pipeline de CI/CD.",
+    "webkitCiCdContext": "Investigação real de ambiente, dependência e navegação cross-browser.",
+    "webkitCiCdEvidence": "Traces, histórico de versões e validação após a atualização.",
+    "webkitCiCdTradeoffs": "Evidências sensíveis são resumidas; referências públicas e limites permanecem explícitos.",
     "qaAutomationContext": "Demonstração nova, criada para este portfólio, sem métricas de ambiente profissional.",
     "qaAutomationApproach": "Playwright, TypeScript e k6 organizam verificações funcionais e de performance em exemplos próprios.",
     "qaAutomationTradeoffs": "A demonstração privilegia rastreabilidade e privacidade; não representa cobertura de um sistema real.",

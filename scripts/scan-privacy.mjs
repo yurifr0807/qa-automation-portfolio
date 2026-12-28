@@ -11,6 +11,8 @@ const patterns = [
 const approvedUrls = new Set([
   "https://github.com/yurifr0807",
   "https://www.linkedin.com/in/yuri-figueiredo-864189240/",
+  "https://github.com/microsoft/playwright/issues/37766",
+  "https://github.com/microsoft/playwright/issues/43949",
 ]);
 async function filesIn(directory) {
   try {

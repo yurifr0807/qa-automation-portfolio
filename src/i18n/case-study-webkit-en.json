@@ -1,0 +1,117 @@
+{
+  "title": "Playwright, WebKit & CI/CD",
+  "summary": "A real investigation of a WebKit reload regression in the portfolio pipeline, with traceability from hypothesis to evidence and fix.",
+  "realCase": "Real portfolio case",
+  "back": "Back to projects",
+  "labels": {
+    "executive": "Executive summary",
+    "context": "Project context",
+    "problem": "Problem statement",
+    "confirmed": "Confirmed fact",
+    "hypothesis": "Hypothesis",
+    "limitation": "Limitation",
+    "matrix": "Environment and browser matrix",
+    "timeline": "Investigation timeline",
+    "hypotheses": "Investigated hypotheses",
+    "attempts": "Attempts and results",
+    "rootCause": "Root cause analysis",
+    "solution": "Implemented solution",
+    "validation": "Validation evidence",
+    "lessons": "Lessons learned",
+    "prevention": "Preventive strategies",
+    "references": "Technical references",
+    "code": "Real configuration excerpts"
+  },
+  "executiveSummary": "During F4, the original E2E suite had 8 scenarios executed in Chromium, Firefox, and WebKit: 24 total executions. Windows passed 24/24, but GitHub Actions on Ubuntu 24.04 crashed WebKit during the second page.reload() in the language-and-theme persistence scenario. The investigation separated an application assertion failure from an environment failure, retained traces, and led to upgrading Playwright 1.56.1 to 1.57.0 in commit ee61fbe. CI/CD run #7 passed after the upgrade.",
+  "context": "The portfolio is a static React + TypeScript application validated across three browsers in GitHub Actions. This investigation uses the F4 matrix, before the additional F5.1 scenario. The current configuration keeps Chromium, Firefox, and WebKit, one worker in CI, and retain-on-failure traces.",
+  "problem": "The failure appeared in a valid reload flow, not in a content assertion. The second reload was followed by a navigation failure and a WebKit browser crash. That required investigating concurrency, wait conditions, history state, and driver-to-binary compatibility.",
+  "rootCause": "Trace evidence, controlled reproduction, and upstream references pointed to a WebKit regression bundled with Playwright 1.56.x during navigation/reload. No functional defect in the portfolio was identified as the cause. The investigation does not justify attributing the crash to one application line.",
+  "solution": "Upgrade Playwright and its matching browser binaries to 1.57.0 while preserving the three-browser matrix and failure evidence. Explicit domcontentloaded synchronization remains as test stabilization, but it was not treated alone as the regression fix.",
+  "validation": "After the upgrade, CI/CD run #7 passed and the later local execution recorded 24/24 approved executions. A controlled AI-assisted investigation on Linux Debian 13 reproduced the crash on the old version and passed five repetitions of the scenario plus eight WebKit scenarios with the updated version. This assisted investigation is complementary evidence and must not be confused with the Ubuntu 24.04 GitHub Actions runner.",
+  "lessons": "Cross-browser failures must be classified by failure point: assertion, navigation, context creation, or process crash. Reducing workers and changing a wait condition are diagnostic experiments, not assumed fixes. Playwright versions and browser binaries should evolve together.",
+  "prevention": "Pin versions, install matching browsers in CI, keep Chromium/Firefox/WebKit in the matrix, use one CI worker when isolation is required, retain traces on failure, and record execution scope. Link upstream issues as references without publishing raw traces or sensitive environment data.",
+  "matrix": {
+    "windows-before": {
+      "environment": "Local Windows",
+      "browser": "Playwright 1.56.1 · Chromium / Firefox / WebKit",
+      "result": "24/24 passed",
+      "scope": "Original suite; local reference"
+    },
+    "actions-before": {
+      "environment": "GitHub Actions",
+      "browser": "Ubuntu 24.04 · Playwright 1.56.1 · WebKit",
+      "result": "Crash on second page.reload()",
+      "scope": "Environment/navigation failure; CI incomplete"
+    },
+    "debian-assisted": {
+      "environment": "Linux Debian 13",
+      "browser": "Controlled AI-assisted investigation",
+      "result": "Old version reproduced; updated version passed 5 repetitions and 8 scenarios",
+      "scope": "Complementary evidence; not the CI runner"
+    },
+    "actions-after": {
+      "environment": "GitHub Actions",
+      "browser": "Ubuntu 24.04 · Playwright 1.57.0 · three browsers",
+      "result": "CI/CD run #7 passed",
+      "scope": "After ee61fbe"
+    }
+  },
+  "timeline": {
+    "baseline": "Baseline: Playwright 1.56.1 and 8 E2E scenarios in the Chromium, Firefox, and WebKit matrix.",
+    "reproduction": "Symptom: Windows passed 24/24, while WebKit in Actions failed on the second reload of the language/theme scenario.",
+    "attempts": "Experiments: reducing to one worker and changing the wait to domcontentloaded did not remove the crash.",
+    "upstream": "Investigation: traces showed a navigation failure followed by a crash; upstream WebKit/Playwright issues were reviewed.",
+    "upgrade": "Fix: Playwright upgraded to 1.57.0 in commit ee61fbe, with matching binaries.",
+    "validation": "Validation: CI/CD run #7 passed and the later local execution recorded 24/24 passes."
+  },
+  "hypotheses": {
+    "worker-contention": {
+      "title": "Worker contention",
+      "result": "Tested hypothesis: one worker did not resolve it; it cannot explain the failure alone."
+    },
+    "navigation-wait": {
+      "title": "Reload wait condition",
+      "result": "Tested hypothesis: domcontentloaded did not resolve it; the wait remains synchronization, not the RCA."
+    },
+    "history-reload": {
+      "title": "Navigation/reload and history regression",
+      "result": "Confirmed as consistent with the traces and upstream reports of WebKit crashes after reload in 1.56.x."
+    },
+    "environment-binary": {
+      "title": "WebKit environment and binary",
+      "result": "Confirmed as a reproduction factor: the issue was browser/version-specific in the runner, not an application assertion failure."
+    }
+  },
+  "attempts": {
+    "one-worker": {
+      "title": "One worker",
+      "result": "Did not resolve the crash; the experiment isolated concurrency without masking the failure."
+    },
+    "domcontentloaded": {
+      "title": "waitUntil: domcontentloaded",
+      "result": "Did not resolve the initialization/navigation failure; no arbitrary timeout increase was used."
+    },
+    "trace-analysis": {
+      "title": "Trace analysis and upstream investigation",
+      "result": "Showed a navigation failure followed by a browser crash and guided comparison with the technical issues."
+    },
+    "dependency-upgrade": {
+      "title": "Playwright 1.57.0",
+      "result": "Resolved the regression in the validated flow; CI/CD run #7 passed after ee61fbe."
+    }
+  },
+  "snippets": {
+    "config": "playwright.config.ts — current configuration",
+    "workflow": ".github/workflows/ci.yml — failure evidence"
+  },
+  "references": {
+    "issue37766": {
+      "title": "Playwright #37766 — WebKit crashes after page reload in 1.56",
+      "note": "Upstream reference for the reload regression and crash."
+    },
+    "issue43949": {
+      "title": "Playwright #43949 — WebKit page crashed after reload/history",
+      "note": "Related upstream reload/history reference; records the 1.57.0 fix."
+    }
+  }
+}
