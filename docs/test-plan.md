@@ -46,8 +46,19 @@ install → lint → typecheck → unit → build → E2E. Chromium em todo PR; 
 | CA17 | `data_new_project_requires_only_project_file` | Dados |
 | CA18 | `e2e_runtime_has_no_external_host_requests` | E2E + privacidade |
 | CA19 | `performance_report_records_core_web_vitals_and_wcag_results` | Desempenho + acessibilidade |
+| F5-CA01 | `e2e_professional_identity_is_visible_in_both_locales` | E2E |
+| F5-CA02 | `component_confirmed_contact_links_are_rendered` | Unidade/componente |
+| F5-CA03 | `component_external_links_have_safe_rel` | Unidade/componente |
+| F5-CA04 | `component_photo_placeholder_has_no_image_source` | Unidade/componente |
+| F5-CA05 | `component_timeline_keeps_unconfirmed_experience_pending` | Unidade/componente |
+| F5-CA06 | `component_skills_are_grouped_without_proficiency_bars` | Unidade/componente |
+| F5-CA07 | `e2e_resume_buttons_are_absent_without_approved_files` | E2E |
+| F5-CA08 | `e2e_locale_metadata_contains_confirmed_identity` | E2E |
+| F5-CA09 | `e2e_identity_preserves_locale_theme_responsive_and_focus_behaviour` | E2E + axe |
 
 Os nomes acima identificam testes planejados; nenhum resultado de execução é presumido nesta fase.
+
+Na homologação da F4, foram considerados 8 cenários E2E lógicos e 24 execuções, resultantes da matriz de 3 navegadores. A F5.1 acrescenta 1 cenário de identidade, totalizando 9 cenários lógicos e 27 execuções esperadas na matriz completa.
 
 ## Verificações da F0 — resultado real
 

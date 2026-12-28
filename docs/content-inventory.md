@@ -6,16 +6,24 @@ Legenda: ✅ confirmado | ⏳ pendente | 🧪 demonstração nova
 | Item | Status | Observação |
 |---|---|---|
 | Nome, título, localização, formação | ✅ | Fornecidos no briefing |
-| GitHub `yuri-fir-dev` | ⏳ | Validar que o link está correto e pertence ao Yuri |
-| LinkedIn | ⏳ | Idem |
-| E-mail / telefone / endereço | ⏳ | Nenhum fornecido; **não inventar** |
+| GitHub `yurifr0807` | ✅ | URL confirmada pelo proprietário |
+| LinkedIn | ✅ | URL confirmada pelo proprietário |
+| E-mail profissional `yurifrdev@gmail.com` | ✅ | Confirmado para implementação local |
+| Telefone / endereço | ⏳ | Não fornecidos; **não inventar** |
 | Currículo (PT/EN) | ⏳ | Só exibir botão se arquivo existir e for validado |
+
+## Formação
+| Item | Status | Observação |
+|---|---|---|
+| Bacharelado em Engenharia de Software — UCSAL | ✅ | Confirmado pelo proprietário |
+| Localização: Salvador, Bahia, Brasil | ✅ | Confirmada para implementação local |
+| Objetivo profissional | ✅ | Oportunidades nacionais e internacionais em QA Automation, preferencialmente remotas |
 
 ## Experiência
 | Item | Status | Observação |
 |---|---|---|
 | TCM-BA: QA e Análise de Requisitos | ⏳ | Confirmar período e cada atividade; sem dados internos |
-| Experiências anteriores (Selenium/Java etc.) | ⏳ | Conforme currículo confirmado |
+| Safe Company e Compos | ⏳ | Confirmar períodos e atividades; sem dados internos |
 
 ## Projetos
 | Projeto | Status | Regras |

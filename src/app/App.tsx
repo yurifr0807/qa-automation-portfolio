@@ -5,6 +5,9 @@ import en from "../i18n/en.json";
 import { getProject, projects } from "../content/projects";
 import { ProjectCard } from "../components/ProjectCard";
 import { ProjectPage } from "../features/projects/ProjectPage";
+import { profile } from "../content/profile";
+import { ContactLinks } from "../components/ContactLinks";
+import { ProfessionalTimeline } from "../components/ProfessionalTimeline";
 import "../styles/global.css";
 
 type Locale = "pt" | "en";
@@ -47,10 +50,7 @@ export function App() {
   }, [theme]);
 
   useEffect(() => {
-    document.title =
-      locale === "pt"
-        ? "Yuri Ribeiro — QA Automation Engineer"
-        : "Yuri Ribeiro — QA Automation Engineer";
+    document.title = `${profile.name} — ${copy.hero.role}`;
     document.documentElement.lang = locale === "pt" ? "pt-BR" : "en";
     const description =
       locale === "pt"
@@ -63,7 +63,13 @@ export function App() {
       document.head.appendChild(descriptionTag);
     }
     descriptionTag.content = description;
-  }, [locale]);
+    const ogTitle = document.querySelector<HTMLMetaElement>('meta[property="og:title"]');
+    if (ogTitle) ogTitle.content = document.title;
+    const ogDescription = document.querySelector<HTMLMetaElement>(
+      'meta[property="og:description"]',
+    );
+    if (ogDescription) ogDescription.content = description;
+  }, [copy.hero.role, locale]);
 
   useEffect(() => {
     const closeOnEscape = (event: KeyboardEvent) => {
@@ -80,6 +86,10 @@ export function App() {
   const localePath =
     location.pathname.replace(/^\/(pt|en)/, `/${switchLocale}`) || `/${switchLocale}/`;
   const closeMenu = () => setMenuOpen(false);
+  const skillGroups = copy.sections.skillGroups as Record<string, string>;
+  const groupedSkills = Object.entries(skillGroups)
+    .filter(([key]) => !key.endsWith("Items"))
+    .map(([key, title]) => [title, skillGroups[`${key}Items`]] as [string, string]);
 
   return (
     <div className="site-shell">
@@ -87,7 +97,7 @@ export function App() {
         {locale === "pt" ? "Pular para o conteúdo" : "Skip to content"}
       </a>
       <header className="site-header">
-        <Link className="brand" to={`/${locale}/`} aria-label="YR., Yuri Ribeiro, home">
+        <Link className="brand" to={`/${locale}/`} aria-label={`YR., ${profile.name}, home`}>
           YR<span>.</span>
         </Link>
         <button
@@ -147,20 +157,33 @@ export function App() {
         ) : (
           <>
             <section id="home" className="hero section-wrap">
-              <p className="eyebrow">{copy.hero.eyebrow}</p>
-              <h1>{copy.hero.title}</h1>
-              <p className="hero-copy">{copy.hero.text}</p>
-              <div className="hero-actions">
-                <a className="button button-primary" href="#projects">
-                  {copy.hero.cta}
-                </a>
-                <a className="button button-secondary" href="#projects">
-                  {copy.hero.secondary} <span aria-hidden="true">↗</span>
-                </a>
+              <div className="hero-content">
+                <p className="eyebrow">{copy.hero.eyebrow}</p>
+                <h1>{copy.hero.title}</h1>
+                <p className="hero-role">{copy.hero.role}</p>
+                <p className="hero-copy">{copy.hero.text}</p>
+                <p className="hero-location">⌖ {copy.hero.location}</p>
+                <p className="hero-objective">{copy.hero.objective}</p>
+                <div className="hero-actions">
+                  <a className="button button-primary" href="#projects">
+                    {copy.hero.cta}
+                  </a>
+                  <a className="button button-secondary" href="#about">
+                    {copy.hero.secondary}
+                  </a>
+                </div>
+                <ContactLinks links={profile.links} />
               </div>
-              <div className="hero-note">
-                <span>01</span>{" "}
-                {locale === "pt" ? "portfólio em construção" : "portfolio in progress"}
+              <div className="profile-photo-frame">
+                <img
+                  className="profile-photo"
+                  src={`${basePath}images/profile.webp`}
+                  alt={copy.hero.photoAlt}
+                  width="896"
+                  height="1120"
+                  decoding="async"
+                  fetchPriority="high"
+                />
               </div>
             </section>
             <div className="section-grid section-wrap">
@@ -168,17 +191,16 @@ export function App() {
                 <p className="section-index">01 /</p>
                 <h2>{copy.sections.about}</h2>
                 <p>{copy.sections.aboutText}</p>
+                <p>{copy.sections.aboutTextSecondary}</p>
               </section>
               <section id="experience" className="content-section">
                 <p className="section-index">02 /</p>
                 <h2>{copy.sections.experience}</h2>
                 <p>{copy.sections.experienceText}</p>
-                <div className="professional-card">
-                  <span className="badge">
-                    {locale === "pt" ? "em validação" : "under validation"}
-                  </span>
-                  <p>{copy.sections.experiencePending}</p>
-                </div>
+                <ProfessionalTimeline
+                  entries={profile.timeline}
+                  pendingLabel={copy.sections.timelinePending}
+                />
               </section>
               <section id="projects" className="content-section featured-section">
                 <p className="section-index">03 /</p>
@@ -199,11 +221,14 @@ export function App() {
                 <p className="section-index">04 /</p>
                 <h2>{copy.sections.skills}</h2>
                 <p>{copy.sections.skillsText}</p>
-                <ul className="skill-list" aria-label={copy.sections.skills}>
-                  {copy.sections.skillsList.map((skill) => (
-                    <li key={skill}>{skill}</li>
+                <div className="skill-groups" aria-label={copy.sections.skills}>
+                  {groupedSkills.map(([title, items]) => (
+                    <div className="skill-group" key={title}>
+                      <h3>{title}</h3>
+                      <p>{items}</p>
+                    </div>
                   ))}
-                </ul>
+                </div>
               </section>
               <section id="contact" className="content-section">
                 <p className="section-index">05 /</p>
@@ -211,8 +236,8 @@ export function App() {
                 <p>{copy.sections.contactText}</p>
                 <div className="professional-grid">
                   <div className="professional-card">
-                    <h3>{copy.sections.contact}</h3>
-                    <p>{copy.sections.contactPending}</p>
+                    <h3>{copy.sections.contactLinksLabel}</h3>
+                    <ContactLinks links={profile.links} />
                   </div>
                   <div className="professional-card">
                     <h3>{copy.sections.resumeTitle}</h3>

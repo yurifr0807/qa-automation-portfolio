@@ -22,6 +22,10 @@ Portfólio estático que comprova competência em QA Automation por estudos de c
 | RF08 | Página 404 e `ErrorState` para recursos indisponíveis |
 | RF09 | Build falha se conteúdo `pending` for renderizado em produção |
 | RF10 | URLs compartilháveis para cada estudo de caso |
+| RF11 | Identidade profissional confirmada, com contatos aprovados e currículo condicional |
+| RF12 | Formação confirmada e experiências pendentes representadas sem invenção |
+| RF13 | Habilidades organizadas por categoria, sem níveis arbitrários |
+| RF14 | Metadados SEO PT/EN refletem nome e especialidade confirmados |
 
 ## Requisitos não funcionais
 | ID | Descrição |

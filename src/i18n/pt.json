@@ -14,15 +14,21 @@
     "language": "English"
   },
   "hero": {
-    "eyebrow": "// qa automation engineer",
-    "title": "Qualidade por evidência.",
-    "text": "Um portfólio técnico sobre testes, riscos e decisões verificáveis.",
-    "cta": "Conheça o trabalho",
-    "secondary": "Ver projetos"
+    "eyebrow": "// QA automation engineer",
+    "title": "Yuri Figueiredo Ribeiro",
+    "role": "QA Automation Engineer",
+    "text": "Automação de testes, análise de riscos e evidências que tornam decisões de qualidade mais claras.",
+    "location": "Salvador, Bahia, Brasil",
+    "objective": "Aberto a oportunidades nacionais e internacionais em QA Automation, preferencialmente remotas.",
+    "cta": "Ver projetos",
+    "secondary": "Sobre mim",
+    "photoPlaceholder": "Foto profissional",
+    "photoAlt": "Foto profissional de Yuri Figueiredo Ribeiro"
   },
   "sections": {
     "about": "Sobre",
-    "aboutText": "QA Automation Engineer com foco em qualidade por evidência: tornar riscos visíveis, automatizar verificações e comunicar decisões técnicas com clareza.",
+    "aboutText": "Atuo com automação de testes e qualidade de software, conectando verificações funcionais, regressão, integração, APIs e performance a uma análise clara de riscos.",
+    "aboutTextSecondary": "Meu trabalho valoriza evidências rastreáveis, documentação objetiva e decisões técnicas que ajudam equipes a entender o que foi validado e quais limitações permanecem.",
     "experience": "Experiência",
     "experienceText": "Os detalhes de empresas, períodos e atividades permanecem em validação antes de qualquer publicação.",
     "projects": "Projetos",
@@ -31,12 +37,38 @@
     "skillsText": "Automação, APIs, performance, programação e fluxo de engenharia.",
     "contact": "Contato",
     "contactText": "Um canal público será exibido quando confirmado; este portfólio não coleta dados por formulário.",
-    "experiencePending": "Linha do tempo profissional e períodos aguardam confirmação do inventário.",
-    "skillsList": ["Playwright", "TypeScript", "k6", "Testes de API", "Qualidade por evidência"],
+    "experiencePending": "Detalhes de empresas, períodos e atividades permanecem em validação.",
+    "education": "Formação",
+    "timelinePending": "em validação",
+    "skillsList": [
+      "Playwright",
+      "TypeScript",
+      "k6",
+      "Testes de API",
+      "Data Quality",
+      "GitHub Actions",
+      "GitHub Pages"
+    ],
+    "skillGroups": {
+      "testAutomation": "Test Automation",
+      "testAutomationItems": "Playwright · testes funcionais · regressão · integração",
+      "apiTesting": "API Testing",
+      "apiTestingItems": "Testes de API",
+      "performanceTesting": "Performance Testing",
+      "performanceTestingItems": "k6 · testes de performance",
+      "programming": "Programming",
+      "programmingItems": "TypeScript",
+      "dataQuality": "Databases & Data Quality",
+      "dataQualityItems": "Data Quality",
+      "engineeringWorkflow": "CI/CD & Engineering Workflow",
+      "engineeringWorkflowItems": "Git · GitHub Actions · GitHub Pages"
+    },
     "resumeTitle": "Currículo",
     "resumePending": "Arquivo de currículo ainda não confirmado para publicação.",
     "resumeUnavailable": "Currículo indisponível até validação do arquivo.",
-    "contactPending": "Contato público aguardando confirmação."
+    "contactPending": "Contato público aguardando confirmação.",
+    "contactLinksLabel": "Links profissionais",
+    "resumeDownload": "Baixar currículo"
   },
   "projects": {
     "qaAutomation": "QA Automation & Performance",

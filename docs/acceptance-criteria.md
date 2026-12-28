@@ -21,3 +21,12 @@
 | CA17 | Novo projeto é adicionado criando um arquivo em `content/projects/` sem alterar componentes | RF05 |
 | CA18 | Nenhuma requisição a hosts externos em runtime | RNF05 |
 | CA19 | Core Web Vitals e WCAG medidos e registrados (nenhuma conformidade presumida) | RNF02, RNF03 |
+| F5-CA01 | Nome, título, localização e objetivo profissional confirmados são exibidos em PT/EN | RF11 |
+| F5-CA02 | GitHub, LinkedIn e e-mail confirmado são exibidos com labels acessíveis | RF11 |
+| F5-CA03 | Links HTTP externos usam `rel="noopener noreferrer"` | RF07, RF11 |
+| F5-CA04 | Foto ausente não é substituída por imagem genérica ou artificial | RF11 |
+| F5-CA05 | Formação confirmada é exibida e experiências não confirmadas permanecem pendentes | RF12 |
+| F5-CA06 | Habilidades são agrupadas sem barras, percentuais ou níveis arbitrários | RF13 |
+| F5-CA07 | Botões de currículo PT/EN não são renderizados sem PDFs revisados e aprovados | RF06, RF11 |
+| F5-CA08 | SEO PT/EN usa o nome e a especialidade confirmados | RF14 |
+| F5-CA09 | Identidade profissional mantém responsividade, temas, internacionalização e foco visível | RNF01, RNF02 |

@@ -5,15 +5,11 @@ test.describe("F4 public static site", () => {
   for (const locale of ["pt", "en"] as const) {
     test(`opens and reloads the ${locale} route`, async ({ page }) => {
       await page.goto(`${locale}/`);
-      await expect(page).toHaveTitle("Yuri Ribeiro — QA Automation Engineer");
+      await expect(page).toHaveTitle("Yuri Figueiredo Ribeiro — QA Automation Engineer");
       await expect(page.locator("html")).toHaveAttribute("lang", locale === "pt" ? "pt-BR" : "en");
-      await expect(page.locator("h1")).toHaveText(
-        locale === "pt" ? "Qualidade por evidência." : "Quality by evidence.",
-      );
+      await expect(page.locator("h1")).toHaveText("Yuri Figueiredo Ribeiro");
       await page.reload();
-      await expect(page.locator("h1")).toHaveText(
-        locale === "pt" ? "Qualidade por evidência." : "Quality by evidence.",
-      );
+      await expect(page.locator("h1")).toHaveText("Yuri Figueiredo Ribeiro");
     });
   }
 
@@ -83,6 +79,37 @@ test.describe("F4 public static site", () => {
       await page.evaluate(() => getComputedStyle(document.documentElement).scrollBehavior),
     ).toBe("auto");
     expect(externalRequests).toEqual([]);
-    expect(await page.locator('a[href^="http"]').count()).toBe(0);
+    const approvedLinks = await page
+      .locator('a[href^="http"]')
+      .evaluateAll((links) => links.map((link) => link.getAttribute("href")));
+    expect(approvedLinks).toEqual([
+      "https://github.com/yurifr0807",
+      "https://www.linkedin.com/in/yuri-figueiredo-864189240/",
+      "https://github.com/yurifr0807",
+      "https://www.linkedin.com/in/yuri-figueiredo-864189240/",
+    ]);
+  });
+
+  test("shows confirmed professional identity and hides unapproved resume", async ({ page }) => {
+    await page.goto("pt/");
+    await expect(page.getByRole("heading", { name: "Yuri Figueiredo Ribeiro" })).toBeVisible();
+    await expect(page.getByText("QA Automation Engineer", { exact: true })).toBeVisible();
+    await expect(page.getByText(/Salvador, Bahia, Brasil/)).toBeVisible();
+    const profilePhoto = page.getByRole("img", {
+      name: "Foto profissional de Yuri Figueiredo Ribeiro",
+    });
+    await expect(profilePhoto).toHaveAttribute("src", /images\/profile\.webp$/);
+    await expect(profilePhoto).toHaveAttribute("width", "896");
+    await expect(profilePhoto).toHaveAttribute("height", "1120");
+    await expect(profilePhoto).toBeVisible();
+    await expect(page.getByRole("link", { name: /GitHub/ }).first()).toHaveAttribute(
+      "rel",
+      "noopener noreferrer",
+    );
+    await expect(page.getByRole("link", { name: /LinkedIn/ }).first()).toHaveAttribute(
+      "rel",
+      "noopener noreferrer",
+    );
+    await expect(page.getByRole("link", { name: /Baixar currículo/ })).toHaveCount(0);
   });
 });
