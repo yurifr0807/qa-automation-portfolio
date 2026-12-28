@@ -45,4 +45,6 @@ Consulte `docs/architecture.md`, `docs/requirements.md`, `docs/acceptance-criter
 
 ## Estado atual
 
-A identidade profissional confirmada está sendo implementada localmente na F5.1. Currículos e foto profissional aguardam revisão e aprovação. As etapas de estudos de caso, dashboard e evolução visual permanecem separadas e não são iniciadas nesta etapa.
+A F5.1 — Identidade Profissional — foi integrada à `main` pelo merge commit `6c9ca17`, após o PR #1 e CI/CD #9 aprovado. A F5.2.1 adiciona o estudo real [Playwright, WebKit & CI/CD](./src/features/projects/WebkitCaseStudyPage.tsx), com investigação bilíngue, matriz de ambientes, timeline, evidências e referências upstream. A investigação assistida em Debian 13 é identificada como complementar e não é confundida com o Ubuntu 24.04 do GitHub Actions.
+
+Currículos continuam pendentes. F5.2.2, F5.2.3, F5.2.4, F5.3 e F5.4 permanecem fora do escopo desta etapa.

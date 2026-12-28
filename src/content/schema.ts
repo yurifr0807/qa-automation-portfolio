@@ -31,4 +31,5 @@ export type Project = {
   sections: Record<string, ProjectSection>;
   metrics: ProjectMetric[];
   snippets: ProjectSnippet[];
+  kind?: "standard" | "webkit-case-study";
 };

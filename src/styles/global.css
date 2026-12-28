@@ -535,6 +535,176 @@ h1 {
   color: var(--text-muted);
   font-size: 0.75rem;
 }
+.case-study-page {
+  padding-block: 3rem 6rem;
+}
+.case-study-header {
+  padding-block: 4rem 3rem;
+  border-bottom: 1px solid var(--border);
+}
+.case-study-header h1 {
+  max-width: 900px;
+  margin-top: 0.75rem;
+  font-size: clamp(3rem, 8vw, 7rem);
+}
+.case-study-badge,
+.verification-tag {
+  display: inline-block;
+  width: fit-content;
+  padding: 0.35rem 0.55rem;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.case-study-section {
+  padding-block: 3rem;
+  border-bottom: 1px solid var(--border);
+}
+.case-study-section h2,
+.case-study-highlight h2 {
+  max-width: 760px;
+  margin-bottom: 1rem;
+  font-size: clamp(1.8rem, 4vw, 3rem);
+}
+.case-study-section > p:not(.section-index),
+.case-study-highlight > p:not(.section-index) {
+  max-width: 760px;
+  color: var(--text-muted);
+}
+.case-study-columns,
+.case-study-highlight-grid,
+.case-study-code-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+.case-study-columns .case-study-section {
+  padding-inline: 1.5rem;
+}
+.case-study-table-wrap {
+  overflow-x: auto;
+  margin-top: 1.5rem;
+}
+.case-study-table {
+  width: 100%;
+  min-width: 700px;
+  border-collapse: collapse;
+  background: var(--surface);
+}
+.case-study-table th,
+.case-study-table td {
+  padding: 1rem;
+  border: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+.case-study-table th {
+  color: var(--text);
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+}
+.case-study-table td {
+  color: var(--text-muted);
+}
+.case-study-timeline {
+  display: grid;
+  gap: 1.5rem;
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.case-study-timeline li {
+  display: grid;
+  grid-template-columns: 0.6rem 1fr;
+  gap: 1rem;
+}
+.case-study-timeline li > div {
+  display: grid;
+  gap: 0.65rem;
+}
+.case-study-timeline p {
+  max-width: 760px;
+  margin: 0;
+  color: var(--text-muted);
+}
+.case-study-list {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+.case-study-list-item {
+  padding: 1rem;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+.case-study-list-item h3 {
+  margin: 0.8rem 0 0.35rem;
+  font-size: 1rem;
+}
+.case-study-list-item p {
+  margin: 0;
+  color: var(--text-muted);
+}
+.verification-hypothesis {
+  border-color: var(--text-muted);
+  color: var(--text-muted);
+}
+.verification-limitation {
+  border-color: var(--border);
+  color: var(--text-muted);
+}
+.case-study-highlight-grid {
+  margin-top: 1rem;
+}
+.case-study-highlight {
+  padding: 1.5rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+.case-study-indicators {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 2rem;
+}
+.case-study-indicators div {
+  display: grid;
+  gap: 0.35rem;
+  padding: 1rem;
+  border: 1px solid var(--border);
+}
+.case-study-indicators strong {
+  color: var(--accent);
+  font-size: clamp(1.5rem, 4vw, 2.5rem);
+}
+.case-study-indicators span {
+  color: var(--text-muted);
+  font-size: 0.82rem;
+}
+.case-study-code-grid {
+  margin-top: 1.5rem;
+}
+.case-study-references {
+  display: grid;
+  gap: 1rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.case-study-references li {
+  display: grid;
+  gap: 0.35rem;
+  padding: 1rem;
+  border: 1px solid var(--border);
+}
+.case-study-references span {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
 @media (max-width: 720px) {
   .section-wrap,
   .site-header {
@@ -586,8 +756,15 @@ h1 {
   .snippet-grid,
   .case-sections,
   .metric-list,
-  .professional-grid {
+  .professional-grid,
+  .case-study-columns,
+  .case-study-highlight-grid,
+  .case-study-code-grid,
+  .case-study-indicators {
     grid-template-columns: 1fr;
+  }
+  .case-study-columns .case-study-section {
+    padding-inline: 0;
   }
   .content-section,
   .content-section:nth-child(even) {

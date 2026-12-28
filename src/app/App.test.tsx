@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, waitFor } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { describe, expect, it } from "vitest";
 import { App } from "./App";
@@ -11,6 +11,7 @@ describe("F1 application shell", () => {
       </MemoryRouter>,
     );
     expect(screen.getByRole("heading", { name: "Yuri Figueiredo Ribeiro" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Playwright, WebKit & CI/CD" })).toBeInTheDocument();
     expect(screen.getByRole("navigation")).toBeInTheDocument();
   });
   it("renders English content from the URL prefix", () => {
@@ -68,5 +69,38 @@ describe("F1 application shell", () => {
     expect(
       screen.getByRole("img", { name: "Foto profissional de Yuri Figueiredo Ribeiro" }),
     ).toHaveAttribute("src", "/images/profile.webp");
+  });
+
+  it("renders the WebKit CI/CD case study with its evidence sections", async () => {
+    render(
+      <MemoryRouter initialEntries={["/pt/projects/playwright-webkit-ci-cd"]}>
+        <App />
+      </MemoryRouter>,
+    );
+    await waitFor(() =>
+      expect(
+        screen.getByRole("heading", { name: "Playwright, WebKit & CI/CD" }),
+      ).toBeInTheDocument(),
+    );
+    expect(screen.getByText("Caso real do portfólio")).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { name: "Matriz de ambientes e navegadores" }),
+    ).toBeInTheDocument();
+    expect(screen.getByText("24/24 aprovadas")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /Playwright #37766/ })).toHaveAttribute(
+      "href",
+      "https://github.com/microsoft/playwright/issues/37766",
+    );
+  });
+
+  it("renders the WebKit case study in English", async () => {
+    render(
+      <MemoryRouter initialEntries={["/en/projects/playwright-webkit-ci-cd"]}>
+        <App />
+      </MemoryRouter>,
+    );
+    await waitFor(() => expect(screen.getByText("Real portfolio case")).toBeInTheDocument());
+    expect(screen.getByRole("heading", { name: "Executive summary" })).toBeInTheDocument();
+    expect(screen.getByText("CI/CD run #7 passed")).toBeInTheDocument();
   });
 });

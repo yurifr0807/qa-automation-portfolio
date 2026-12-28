@@ -32,9 +32,17 @@ Legenda: ✅ confirmado | ⏳ pendente | 🧪 demonstração nova
 | Santiago Trip 2026 | ✅/⏳ | Métricas 64 unit / 198 E2E / 3 browsers valem para a **F2**; repo privado, sem URL; capturas só aprovadas |
 | Big Data & Data Quality | ⏳ | "93 testes" só após localizar evidência |
 | Olist API | ⏳ | Sem alegação de testes/cobertura até verificar repo |
+| Playwright, WebKit & CI/CD | ✅ | Caso real do portfólio; investigação da regressão de reload no WebKit, com fatos históricos, hipóteses, limitações e referências upstream; sem traces brutos |
 
 ## Habilidades
 Categorias: Test Automation, API Testing, Performance, Programming, Data, Engineering Workflow. Sem ranking. Cada habilidade com contexto de uso; as não comprovadas ficam ⏳ (ex.: CI/CD, GitLab).
 
 ## Textos a produzir
 Hero, Sobre (PT/EN), descrições SEO (PT/EN), estudos de caso (PT/EN).
+
+## F5.2.1 — evidências e limites de publicação
+
+- Confirmados pelo histórico local e documentação: Playwright 1.56.1, Ubuntu 24.04, 8 cenários/24 execuções originais, falha no segundo `page.reload()`, tentativas com um worker e `domcontentloaded`, commit `ee61fbe`, Playwright 1.57.0 e CI/CD #7 aprovado.
+- Confirmado no contexto do proprietário, com origem identificada: investigação controlada assistida por IA em Debian 13, com reprodução na versão antiga e cinco repetições/oito cenários aprovados na versão atualizada.
+- Limitação: a investigação Debian 13 é complementar e não representa o runner Ubuntu 24.04 do GitHub Actions. Traces brutos, logs, caminhos pessoais e dados de empregadores não serão publicados.
+- Referências externas aprovadas: Playwright issues [#37766](https://github.com/microsoft/playwright/issues/37766) e [#43949](https://github.com/microsoft/playwright/issues/43949).

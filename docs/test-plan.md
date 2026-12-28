@@ -60,6 +60,20 @@ Os nomes acima identificam testes planejados; nenhum resultado de execução é 
 
 Na homologação da F4, foram considerados 8 cenários E2E lógicos e 24 execuções, resultantes da matriz de 3 navegadores. A F5.1 acrescenta 1 cenário de identidade, totalizando 9 cenários lógicos e 27 execuções esperadas na matriz completa.
 
+## F5.2.1 — estudo Playwright, WebKit & CI/CD
+
+| Cobertura | Ferramenta | Evidência esperada |
+|---|---|---|
+| Página dedicada em PT/EN | Vitest + RTL | Título, selo de caso real, resumo e seções estruturadas |
+| Card e rota compartilhável | Playwright | Card abre `/pt/projects/playwright-webkit-ci-cd/` e `/en/projects/playwright-webkit-ci-cd/` |
+| Recarregamento e idioma/tema | Playwright | Rota recarrega, troca de locale preserva a rota e tema persiste |
+| Matriz e referências | Vitest + Playwright | Valores históricos, issues aprovados e distinção Debian/Ubuntu íntegros |
+| Acessibilidade | axe + Playwright | Sem violações sérias/críticas na página e foco navegável |
+| Responsividade | Playwright | Sem overflow horizontal em viewport mobile |
+| Privacidade | `scan:privacy` + teste E2E | Somente os dois issues aprovados; nenhum host externo em runtime |
+
+Rastreabilidade: F5.2.1-CA01–CA07 são cobertos pelo novo teste unitário do estudo, pelos cenários E2E da rota e pelos checks de privacidade/build. A contagem de 8 cenários/24 execuções pertence à matriz histórica da F4; o cenário atual do estudo não deve reescrever essa métrica.
+
 ## Verificações da F0 — resultado real
 
 | Verificação | Resultado | Evidência/limite |

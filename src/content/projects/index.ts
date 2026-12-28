@@ -37,6 +37,22 @@ export default function () {
     ],
   },
   {
+    slug: "playwright-webkit-ci-cd",
+    featured: true,
+    status: "confirmed",
+    kind: "webkit-case-study",
+    stack: ["Playwright", "WebKit", "GitHub Actions"],
+    titleKey: "webkitCiCd",
+    summaryKey: "webkitCiCdSummary",
+    sections: {
+      context: { i18nKey: "webkitCiCdContext", verification: "confirmed" },
+      evidence: { i18nKey: "webkitCiCdEvidence", verification: "confirmed" },
+      tradeoffs: { i18nKey: "webkitCiCdTradeoffs", verification: "confirmed" },
+    },
+    metrics: [],
+    snippets: [],
+  },
+  {
     slug: "santiago-trip-2026",
     featured: false,
     status: "pending",

@@ -112,4 +112,47 @@ test.describe("F4 public static site", () => {
     );
     await expect(page.getByRole("link", { name: /Baixar currículo/ })).toHaveCount(0);
   });
+
+  test("renders and reloads the WebKit CI/CD case study in both locales", async ({ page }) => {
+    for (const locale of ["pt", "en"] as const) {
+      await page.goto(`${locale}/projects/playwright-webkit-ci-cd`);
+      await expect(page.getByRole("heading", { name: "Playwright, WebKit & CI/CD" })).toBeVisible();
+      await expect(
+        page.getByText(locale === "pt" ? "Caso real do portfólio" : "Real portfolio case"),
+      ).toBeVisible();
+      await expect(page.getByRole("table")).toBeVisible();
+      await expect(page.getByRole("link", { name: /Playwright #37766/ })).toHaveAttribute(
+        "href",
+        "https://github.com/microsoft/playwright/issues/37766",
+      );
+      await page.reload();
+      await expect(
+        page.getByRole("heading", {
+          name: locale === "pt" ? "Resumo executivo" : "Executive summary",
+        }),
+      ).toBeVisible();
+    }
+  });
+
+  test("preserves locale, theme, and responsive layout on the WebKit case study", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("pt/projects/playwright-webkit-ci-cd");
+    await page.evaluate(() => localStorage.setItem("theme", "dark"));
+    await page.reload();
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+    await page.getByRole("link", { name: /English/ }).click();
+    await expect(page).toHaveURL(/\/en\/projects\/playwright-webkit-ci-cd\/?$/);
+    await expect(page.getByRole("heading", { name: "Executive summary" })).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+      390,
+    );
+    const externalRequests: string[] = [];
+    page.on("request", (request) => {
+      if (!request.url().startsWith("http://127.0.0.1:4173/")) externalRequests.push(request.url());
+    });
+    await page.reload();
+    expect(externalRequests).toEqual([]);
+  });
 });
