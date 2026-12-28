@@ -14,15 +14,21 @@
     "language": "Português"
   },
   "hero": {
-    "eyebrow": "// qa automation engineer",
-    "title": "Quality by evidence.",
-    "text": "A technical portfolio about testing, risk, and verifiable decisions.",
-    "cta": "Explore the work",
-    "secondary": "View projects"
+    "eyebrow": "// QA automation engineer",
+    "title": "Yuri Figueiredo Ribeiro",
+    "role": "QA Automation Engineer",
+    "text": "Test automation, risk analysis, and evidence that make quality decisions clearer.",
+    "location": "Salvador, Bahia, Brazil",
+    "objective": "Open to national and international QA Automation opportunities, preferably remote.",
+    "cta": "View projects",
+    "secondary": "About me",
+    "photoPlaceholder": "Professional photo",
+    "photoAlt": "Professional photo of Yuri Figueiredo Ribeiro"
   },
   "sections": {
     "about": "About",
-    "aboutText": "QA Automation Engineer focused on evidence-based quality: making risks visible, automating checks, and communicating technical decisions clearly.",
+    "aboutText": "I work with test automation and software quality, connecting functional, regression, integration, API, and performance checks to clear risk analysis.",
+    "aboutTextSecondary": "My work values traceable evidence, objective documentation, and technical decisions that help teams understand what was validated and which limitations remain.",
     "experience": "Experience",
     "experienceText": "Company details, dates, and activities remain under validation before anything is published.",
     "projects": "Projects",
@@ -31,12 +37,38 @@
     "skillsText": "Automation, APIs, performance, programming, and engineering workflow.",
     "contact": "Contact",
     "contactText": "A public channel will be shown when confirmed; this portfolio does not collect data through a form.",
-    "experiencePending": "The professional timeline and dates are awaiting inventory confirmation.",
-    "skillsList": ["Playwright", "TypeScript", "k6", "API testing", "Evidence-based quality"],
+    "experiencePending": "Company details, dates, and activities remain under validation.",
+    "education": "Education",
+    "timelinePending": "under validation",
+    "skillsList": [
+      "Playwright",
+      "TypeScript",
+      "k6",
+      "API testing",
+      "Data Quality",
+      "GitHub Actions",
+      "GitHub Pages"
+    ],
+    "skillGroups": {
+      "testAutomation": "Test Automation",
+      "testAutomationItems": "Playwright · functional testing · regression · integration",
+      "apiTesting": "API Testing",
+      "apiTestingItems": "API testing",
+      "performanceTesting": "Performance Testing",
+      "performanceTestingItems": "k6 · performance testing",
+      "programming": "Programming",
+      "programmingItems": "TypeScript",
+      "dataQuality": "Databases & Data Quality",
+      "dataQualityItems": "Data Quality",
+      "engineeringWorkflow": "CI/CD & Engineering Workflow",
+      "engineeringWorkflowItems": "Git · GitHub Actions · GitHub Pages"
+    },
     "resumeTitle": "Resume",
     "resumePending": "A resume file has not yet been confirmed for publication.",
     "resumeUnavailable": "Resume unavailable until the file is validated.",
-    "contactPending": "Public contact details are awaiting confirmation."
+    "contactPending": "Public contact details are awaiting confirmation.",
+    "contactLinksLabel": "Professional links",
+    "resumeDownload": "Download resume"
   },
   "projects": {
     "qaAutomation": "QA Automation & Performance",

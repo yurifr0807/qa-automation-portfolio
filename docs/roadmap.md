@@ -84,6 +84,10 @@ Suíte completa, auditoria de acessibilidade, revisão de privacidade, otimizaç
 
 ### Evidências da F4
 
+- CI/CD concluído e validado no commit `ee61fbe`.
+- A regressão de reload no WebKit foi resolvida com a atualização do Playwright para `1.57.0`, com sincronização de reload registrada na série de correções.
+- A F4 diferenciou 8 cenários E2E lógicos de 24 execuções: cada cenário foi executado em Chromium, Firefox e WebKit.
+
 - `npm ci`: passou e reproduziu o lockfile após a inclusão da infraestrutura axe/Lighthouse.
 - Checks automatizados: `npm run lint`, `npm run typecheck`, `npm test -- --reporter=dot` (1 arquivo, 4 testes), `npm run scan:privacy` (15 arquivos), `npm run format:check`, `npm run build` e `npm audit --omit=dev` passaram.
 - Auditoria completa: 7 alertas moderados de desenvolvimento, 0 críticos, 0 altos e 0 vulnerabilidades de produção; os alertas moderados continuam documentados na seção de atualização do Vitest da F2.
@@ -118,6 +122,32 @@ Suíte completa, auditoria de acessibilidade, revisão de privacidade, otimizaç
 | CA19 | PASS com limitação registrada | Lighthouse mediu performance/acessibilidade, LCP e CLS; INP ficou `n/a` no laboratório, sem conformidade presumida. |
 
 Conclusão: a F4 está **pronta para revisão**. Todos os checks e evidências previstas foram executados; a limitação de INP de laboratório está registrada, o inventário e os sete alertas moderados foram preservados, e nenhuma publicação foi realizada.
+
+## F5 — Evolução Profissional
+
+### F5.1 — Identidade profissional (em implementação local)
+
+Escopo autorizado: identidade profissional, apresentação objetiva, contatos confirmados, formação, timeline reutilizável, habilidades categorizadas, suporte condicional a currículo, SEO PT/EN, documentação e testes. A foto profissional e os currículos permanecem pendentes.
+
+F5.2, F5.3 e F5.4 não fazem parte desta etapa. A F5.1 não depende das evidências pendentes dos estudos de caso.
+
+#### Evidências locais da implementação
+
+- `npm run lint`: PASS.
+- `npm run typecheck`: PASS.
+- `npm run format:check`: PASS.
+- `npm test`: PASS — 1 arquivo, 5 testes.
+- `npm run scan:privacy`: PASS — 18 arquivos verificados; somente GitHub e LinkedIn confirmados são aceitos como URLs externas.
+- `npm run build`: PASS — bundle JavaScript de 242,63 kB, abaixo do limite de 256 kB.
+- E2E Chromium: PASS — 9 cenários.
+- Firefox/WebKit: binários presentes e versão compatível confirmada; execuções isoladas com 1 worker chegaram ao evento `<launched>`, mas ficaram bloqueadas antes da criação do contexto/página. Não houve falha de asserção da aplicação, nem alteração de timeout, dependências ou testes.
+- Lighthouse EN: PASS — performance 97%, acessibilidade 100%, LCP 2,6 s, CLS 0, INP `n/a`; execução isolada com Chrome headless e sem dependências externas.
+- A foto profissional foi otimizada para `public/images/profile.webp`, 896×1120, 62,7 kB, com dimensões explícitas no HTML; inspeção local confirmou 4:5, alinhamento à direita no desktop e responsividade mobile.
+- Nenhum commit, push, merge ou deploy foi executado.
+
+### README profissional
+
+A F5 inclui um README profissional com visão do projeto, stack, qualidade verificável, execução local, arquitetura, privacidade e limitações. O README não inventa resultados nem substitui evidências do site.
 
 ## Decisões registradas
 | ID | Decisão | Resultado |

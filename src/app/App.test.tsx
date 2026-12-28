@@ -10,7 +10,7 @@ describe("F1 application shell", () => {
         <App />
       </MemoryRouter>,
     );
-    expect(screen.getByRole("heading", { name: "Qualidade por evidência." })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Yuri Figueiredo Ribeiro" })).toBeInTheDocument();
     expect(screen.getByRole("navigation")).toBeInTheDocument();
   });
   it("renders English content from the URL prefix", () => {
@@ -19,7 +19,7 @@ describe("F1 application shell", () => {
         <App />
       </MemoryRouter>,
     );
-    expect(screen.getByRole("heading", { name: "Quality by evidence." })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Yuri Figueiredo Ribeiro" })).toBeInTheDocument();
   });
 
   it("renders the demo case study and its visible demo badges", () => {
@@ -44,5 +44,29 @@ describe("F1 application shell", () => {
     expect(screen.getByRole("heading", { name: "Olist API" })).toBeInTheDocument();
     expect(screen.getByRole("alert")).toHaveTextContent("Conteúdo em validação");
     expect(screen.queryByText(/cobertura/i)).toBeNull();
+  });
+
+  it("renders only confirmed professional contact channels", () => {
+    render(
+      <MemoryRouter initialEntries={["/pt/"]}>
+        <App />
+      </MemoryRouter>,
+    );
+    expect(screen.getAllByRole("link", { name: /GitHub/ })[0]).toHaveAttribute(
+      "href",
+      "https://github.com/yurifr0807",
+    );
+    expect(screen.getAllByRole("link", { name: /LinkedIn/ })[0]).toHaveAttribute(
+      "href",
+      "https://www.linkedin.com/in/yuri-figueiredo-864189240/",
+    );
+    expect(screen.getAllByRole("link", { name: /E-mail profissional/ })[0]).toHaveAttribute(
+      "href",
+      "mailto:yurifrdev@gmail.com",
+    );
+    expect(screen.queryByRole("link", { name: /Baixar currículo/ })).toBeNull();
+    expect(
+      screen.getByRole("img", { name: "Foto profissional de Yuri Figueiredo Ribeiro" }),
+    ).toHaveAttribute("src", "/images/profile.webp");
   });
 });
