@@ -66,8 +66,10 @@ test.describe("F4 public static site", () => {
     await page.reload();
     await page.getByRole("button", { name: "Toggle theme" }).click();
     await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
-    await page.reload();
+    await page.reload({ waitUntil: "domcontentloaded" });
+    await expect(page.getByRole("button", { name: "Toggle theme" })).toBeVisible();
     await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+    await expect(page).toHaveURL(/\/en\/projects\/qa-automation-performance\/?$/);
   });
 
   test("honors reduced motion and does not request external hosts", async ({ page }) => {
