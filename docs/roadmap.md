@@ -1,0 +1,147 @@
+# Roadmap
+
+## F0 — Planejamento (concluída)
+Docs, `AGENTS.md` e decisões D1–D4 registradas. Aprovação explícita do Yuri registrada em 03/12/2026. A F1 está autorizada.
+
+### Aprovação da F0
+
+> Aprovada por Yuri Figueiredo Ribeiro em 03/12/2026, com autorização para iniciar a F1. Sem autorização para commit, push ou publicação.
+
+## F1 — Estrutura visual (concluída)
+Layout, Header, Hero, Navegação, Footer, temas, i18n, responsividade, base de testes, lint/typecheck, CI inicial, orçamento de bundle. O shell foi implementado sem promover dados pendentes do inventário.
+
+### Evidências da F1
+
+- `npm run lint`: passou.
+- `npm run typecheck`: passou.
+- `npm test`: passou, 1 arquivo e 2 testes.
+- `npm run scan:privacy`: passou, 7 arquivos de implementação verificados.
+- `npm run format:check`: passou nos arquivos não excluídos pelo `.prettierignore`.
+- `npm run build`: passou; bundle JavaScript de 225,63 kB, abaixo do limite de 256 kB.
+- `npm audit --omit=dev`: passou, 0 vulnerabilidades de produção.
+- `npm audit`: pendente revisão das dependências de desenvolvimento (10 vulnerabilidades: 8 moderadas e 2 críticas, sem correção disponível no momento); nenhum `audit fix` automático foi aplicado.
+
+Ficam para as fases seguintes a suíte E2E completa, auditoria axe, medições Lighthouse/Core Web Vitals, geração estática por rota de projeto e publicação no GitHub Pages. Nenhuma publicação foi executada.
+
+## F2 — Estudos de caso (concluída)
+ProjectCard, páginas individuais por slug, componentes de evidência, snippets demonstrativos próprios e catálogo dos 4 projetos, respeitando o status de verificação do inventário.
+
+### Evidências da F2
+
+- `npm run lint`: passou.
+- `npm run typecheck`: passou.
+- `npm test`: passou, 1 arquivo e 4 testes.
+- `npm run scan:privacy`: passou, 15 arquivos de implementação verificados.
+- `npm run format:check`: passou.
+- `npm run build`: passou; bundle JavaScript de 234,06 kB, abaixo do limite de 256 kB.
+- `npm audit --omit=dev`: passou, 0 vulnerabilidades de produção.
+
+Na verificação anterior, o `npm audit --json` identificou dois alertas críticos somente em dependências de desenvolvimento: `vitest@3.2.4` (direto) e `tinypool@1.1.1` (transitivo de `vitest`).
+
+### Atualização isolada do Vitest antes da F3
+
+- `npm audit --json` confirmou `vitest@5.1.2` como correção indicada para os alertas críticos de `vitest` e `tinypool`.
+- Compatibilidade verificada: Node local `24.22.3`, CI em Node `22` (requisito do Vitest: `^22.12.0`), Vite `8.4.1` (peer aceito: `^6.4.0 || ^7.0.0 || ^8.0.0`) e configuração atual do Vitest. A migração não exigiu alteração em [vitest.config.ts](../vitest.config.ts) nem fora da infraestrutura de testes.
+- `npm install --save-dev vitest@5.1.2` executado sem `--force`; [package.json](../package.json) e [package-lock.json](../package-lock.json) atualizados.
+- `npm ci`: passou e reproduziu o lockfile.
+- Árvore instalada: `projeto → vitest@5.1.2 → @vitest/mocker@5.1.2`; `tinypool` deixou de fazer parte da árvore instalada.
+- `npm audit --json`: passou sem críticos; total atual de 7 vulnerabilidades moderadas e 0 críticas. Desapareceram os alertas críticos de `vitest` e `tinypool`, além dos alertas associados a `@vitest/mocker` nessa cadeia. Persistem somente alertas moderados na cadeia `projeto → typescript-eslint@8.46.2 → @typescript-eslint/* → minimatch`; o npm indica `typescript-eslint@8.74.0` como atualização compatível.
+- `npm audit --omit=dev`: passou, 0 vulnerabilidades de produção.
+- As quatro asserções de [App.test.tsx](../src/app/App.test.tsx) foram preservadas; `npm test -- --reporter=dot` passou com 1 arquivo e 4 testes.
+- Checks da F2: `npm run lint`, `npm run typecheck`, `npm test -- --reporter=dot`, `npm run scan:privacy` (15 arquivos), `npm run format:check` e `npm run build` passaram. O build gerou JavaScript de 234,06 kB, abaixo do limite de 256 kB.
+- Resultado pré-F3: atualização isolada concluída, sem bloqueio adicional de migração. A F3 permanece pendente e não foi iniciada.
+
+### Aprovação da F2
+
+> Aprovada por Yuri Figueiredo Ribeiro em 03/12/2026, com autorização para iniciar a F3. Sem autorização para commit, push ou publicação.
+
+Ficam para as fases seguintes E2E completo, auditoria axe, Lighthouse/Core Web Vitals, geração estática por rota e publicação no GitHub Pages.
+
+## F3 — Conteúdo profissional (concluída)
+Sobre, Experiência, Habilidades, Contato, currículo e SEO foram implementados somente com dados confirmados ou marcados como pendentes. A F3 não promoveu links, períodos, empresas, e-mail, currículo ou métricas ainda não confirmados no inventário.
+
+### Evidências da F3
+
+- Conteúdo PT/EN atualizado em [pt.json](../src/i18n/pt.json) e [en.json](../src/i18n/en.json), com descrição profissional baseada no escopo confirmado, habilidades demonstradas pelo portfólio e estados explícitos de validação para experiência, contato e currículo.
+- Currículo: nenhum botão ou link foi renderizado porque o arquivo ainda não existe/foi confirmado, conforme RF06 e CA13.
+- SEO: título, idioma do documento, `description` e Open Graph básico foram adicionados sem `og:url`, sitemap ou robots, pois a URL definitiva/domínio continuam pendentes.
+- `npm run lint`: passou.
+- `npm run typecheck`: passou.
+- `npm test -- --reporter=dot`: passou, 1 arquivo e 4 testes; nenhuma regressão nos quatro testes existentes.
+- `npm run scan:privacy`: passou, 15 arquivos de implementação verificados; nenhum dado novo de empregador, credencial, endpoint interno ou contato não confirmado foi incluído.
+- `npm run format:check`: passou após correção de formatação em [App.tsx](../src/app/App.tsx).
+- `npm run build`: passou; bundle JavaScript de 236,51 kB, abaixo do limite de 256 kB.
+- Os 7 alertas moderados de desenvolvimento permanecem documentados na seção de atualização do Vitest da F2; não há alertas críticos nem vulnerabilidades de produção.
+
+Ficam para a F4 auditoria axe, Lighthouse/Core Web Vitals, suíte E2E completa, revisão responsiva final e preparação de publicação. A publicação continua sem autorização.
+
+### Aprovação da F3
+
+> Aprovada por Yuri Figueiredo Ribeiro em 03/12/2026, com autorização para iniciar a F4. Sem autorização para commit, push ou publicação.
+
+## F4 — Homologação e publicação (pronta para revisão)
+Suíte completa, auditoria de acessibilidade, revisão de privacidade, otimização, revisão responsiva e preparação local de hospedagem concluídas. **Sem deploy sem autorização.**
+
+### Evidências da F4
+
+- `npm ci`: passou e reproduziu o lockfile após a inclusão da infraestrutura axe/Lighthouse.
+- Checks automatizados: `npm run lint`, `npm run typecheck`, `npm test -- --reporter=dot` (1 arquivo, 4 testes), `npm run scan:privacy` (15 arquivos), `npm run format:check`, `npm run build` e `npm audit --omit=dev` passaram.
+- Auditoria completa: 7 alertas moderados de desenvolvimento, 0 críticos, 0 altos e 0 vulnerabilidades de produção; os alertas moderados continuam documentados na seção de atualização do Vitest da F2.
+- Build estático: 10 entradas públicas foram geradas para `/pt/`, `/en/` e os estudos de caso, além de `dist/404.html`; bundle JavaScript de 237,35 kB, abaixo do limite de 256 kB.
+- Servidor local: [serve-dist.mjs](../scripts/serve-dist.mjs) serviu `dist/` sob `/qa-automation-portfolio/`; abertura direta e reload de `/pt/` e `/en/` passaram.
+- Playwright + axe: `npm run test:e2e` passou com 24/24 testes em Chromium, Firefox e WebKit. A suíte cobre rotas, reload, 404, exclusão de conteúdo pendente em produção, axe sem violações sérias/críticas, menu/teclado, idioma/tema, reduced motion, responsividade e hosts externos.
+- Lighthouse: `npm run lighthouse` passou em ambas as rotas. PT: performance 99, acessibilidade 100, LCP 753,05 ms, CLS 0, INP `n/a`; EN: performance 99, acessibilidade 100, LCP 753,92 ms, CLS 0, INP `n/a`. O INP não foi produzido pelo relatório de laboratório e não foi inventado.
+- Privacidade: scan passou; os dados de inventário continuam no catálogo, mas os itens `pending` não são renderizados em produção. Nenhum dado novo de empregador, credencial, endpoint interno ou contato foi incluído.
+
+### Rastreabilidade CA → evidência F4
+
+| CA | Cobertura nesta fase | Evidência |
+|---|---|---|
+| CA01 | PASS — nova evidência | Playwright alternou idioma em estudo de caso preservando a rota. |
+| CA02 | PASS funcional — nova evidência | Playwright recarregou PT/EN e preservou idioma, tema e conteúdo; flash visual não foi presumido. |
+| CA03 | PASS — nova evidência | Playwright validou menu mobile, `Escape` e retorno de foco. |
+| CA04 | PASS — nova evidência | axe passou sem violações sérias/críticas; foco do menu foi validado por Playwright. |
+| CA05 | PASS — nova evidência | Playwright validou `prefers-reduced-motion` e `scroll-behavior: auto`. |
+| CA06 | PASS — nova evidência | URL inválida retornou `404.html` e exibiu link para a home. |
+| CA07 | N/A documentado | Não há fluxo de imagem no produto atual para exercitar imagem quebrada. |
+| CA08 | PASS — cobertura existente | Catálogo tipado não publica métricas sem escopo/data/evidência; nenhuma métrica foi renderizada. |
+| CA09 | PASS — cobertura existente + nova | Teste unitário verifica demo/badges; Playwright/privacidade confirmam build sem dados internos. |
+| CA10 | PASS — nova evidência | axe passou sem violações críticas ou sérias em PT/EN nos três navegadores. |
+| CA11 | PASS — cobertura existente + nova | Scan e build não expõem URL privada do Santiago Trip. |
+| CA12 | PASS — nova evidência | Projetos `pending` permanecem no inventário, mas rotas/conteúdo pendentes viram 404 em produção. |
+| CA13 | PASS — nova evidência | Nenhum botão/link de currículo é renderizado sem arquivo confirmado. |
+| CA14 | PASS — nova evidência | Não há links externos; Playwright confirmou ausência de hosts externos. |
+| CA15 | PASS — cobertura existente + nova | Typecheck e Playwright validaram carregamento PT/EN; arquivos mantêm paridade. |
+| CA16 | PASS — nova evidência | Playwright validou layout sem overflow em 320 px; validação anterior cobriu desktop 1440 px. |
+| CA17 | PASS — cobertura existente | Catálogo tipado mantém dados separados da apresentação. |
+| CA18 | PASS — nova evidência | Playwright não observou requisições a hosts externos. |
+| CA19 | PASS com limitação registrada | Lighthouse mediu performance/acessibilidade, LCP e CLS; INP ficou `n/a` no laboratório, sem conformidade presumida. |
+
+Conclusão: a F4 está **pronta para revisão**. Todos os checks e evidências previstas foram executados; a limitação de INP de laboratório está registrada, o inventário e os sete alertas moderados foram preservados, e nenhuma publicação foi realizada.
+
+## Decisões registradas
+| ID | Decisão | Resultado |
+|---|---|---|
+| D1 | Prefixo de idioma na URL | `/pt/` e `/en/`; a raiz redireciona para `/pt/` |
+| D2 | Geração para SEO por rota | Geração estática das páginas públicas; compatível com a arquitetura mediante saída HTML por rota no build |
+| D3 | Hospedagem | GitHub Pages; o build deve produzir entradas estáticas por rota e `404.html` |
+| D4 | Projeto principal | Estudo de caso de QA com Playwright, TypeScript e k6, usando dados sintéticos e exemplos próprios |
+
+## Evidências exigidas para encerrar a F0
+
+Conforme [AGENTS.md](../AGENTS.md) e [test-plan.md](test-plan.md), o encerramento exige:
+
+- documentação da F0 presente e decisões D1–D4 registradas;
+- revisão de compatibilidade da geração estática com React/Vite/React Router e GitHub Pages;
+- matriz que associe cada CA a pelo menos um teste planejado;
+- verificação aplicável dos arquivos existentes, incluindo revisão de privacidade da documentação;
+- testes da fase verdes e critérios correspondentes verificados, sem inventar resultados;
+- aprovação explícita do Yuri.
+
+Os resultados da verificação documental estão registrados em [test-plan.md](test-plan.md). A aprovação explícita continua sendo o único bloqueio de decisão após esta atualização.
+
+## Riscos
+Vazamento de dados de empregador; SEO em SPA; estudos de caso rasos sem material real; excesso de escopo/bundle (Motion, Shiki); flakiness em WebKit/Firefox no CI.
+
+## Dados a confirmar
+Links GitHub/LinkedIn, período/atividades na TCM-BA e anteriores, currículo, e-mail público, evidência dos 93 testes, testes no Olist, capturas do Santiago Trip, hospedagem/domínio.

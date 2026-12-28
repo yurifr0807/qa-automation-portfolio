@@ -1,0 +1,23 @@
+# Critérios de Aceitação
+
+| ID | Critério | Req. |
+|---|---|---|
+| CA01 | Trocar idioma em `/pt/projects/x` leva a `/en/projects/x`, mantendo posição e tema | RF02, RF10 |
+| CA02 | Recarregar preserva tema e idioma, sem flash de tema incorreto | RF02, RF03 |
+| CA03 | Menu mobile operável só por teclado; `Esc` fecha; foco retorna ao botão | RF04 |
+| CA04 | Todo elemento interativo tem foco visível | RNF02 |
+| CA05 | Com `prefers-reduced-motion: reduce`, não há animação de deslocamento | RNF08 |
+| CA06 | URL inexistente mostra 404 com link para a home | RF08 |
+| CA07 | Imagem quebrada mostra `ErrorState` sem quebrar o layout | RF08 |
+| CA08 | Nenhuma métrica exibida sem escopo, data e evidência | RF09 |
+| CA09 | Nenhum snippet contém endpoint, token ou nome interno; demos têm selo visível | RF09, RNF06 |
+| CA10 | Auditoria axe sem violações críticas/sérias nas páginas principais | RNF02 |
+| CA11 | Repositório privado do Santiago Trip não tem URL em nenhum lugar do build | RNF06 |
+| CA12 | Conteúdo `pending` em produção faz o build/teste falhar | RF09 |
+| CA13 | Botão de currículo ausente quando o arquivo não existe | RF06 |
+| CA14 | Links externos têm `rel="noopener noreferrer"` | RF07 |
+| CA15 | Chaves PT e EN têm paridade total | RF02 |
+| CA16 | Layout íntegro de 320 px a 1920 px, sem scroll horizontal | RNF01 |
+| CA17 | Novo projeto é adicionado criando um arquivo em `content/projects/` sem alterar componentes | RF05 |
+| CA18 | Nenhuma requisição a hosts externos em runtime | RNF05 |
+| CA19 | Core Web Vitals e WCAG medidos e registrados (nenhuma conformidade presumida) | RNF02, RNF03 |

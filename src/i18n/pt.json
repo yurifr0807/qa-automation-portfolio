@@ -1,0 +1,77 @@
+{
+  "nav": {
+    "home": "Início",
+    "about": "Sobre",
+    "experience": "Experiência",
+    "projects": "Projetos",
+    "skills": "Habilidades",
+    "contact": "Contato"
+  },
+  "header": {
+    "menu": "Abrir menu",
+    "close": "Fechar menu",
+    "theme": "Alternar tema",
+    "language": "English"
+  },
+  "hero": {
+    "eyebrow": "// qa automation engineer",
+    "title": "Qualidade por evidência.",
+    "text": "Um portfólio técnico sobre testes, riscos e decisões verificáveis.",
+    "cta": "Conheça o trabalho",
+    "secondary": "Ver projetos"
+  },
+  "sections": {
+    "about": "Sobre",
+    "aboutText": "QA Automation Engineer com foco em qualidade por evidência: tornar riscos visíveis, automatizar verificações e comunicar decisões técnicas com clareza.",
+    "experience": "Experiência",
+    "experienceText": "Os detalhes de empresas, períodos e atividades permanecem em validação antes de qualquer publicação.",
+    "projects": "Projetos",
+    "projectsText": "Estudos de caso demonstrativos e autorizados, com evidências rastreáveis.",
+    "skills": "Habilidades",
+    "skillsText": "Automação, APIs, performance, programação e fluxo de engenharia.",
+    "contact": "Contato",
+    "contactText": "Um canal público será exibido quando confirmado; este portfólio não coleta dados por formulário.",
+    "experiencePending": "Linha do tempo profissional e períodos aguardam confirmação do inventário.",
+    "skillsList": ["Playwright", "TypeScript", "k6", "Testes de API", "Qualidade por evidência"],
+    "resumeTitle": "Currículo",
+    "resumePending": "Arquivo de currículo ainda não confirmado para publicação.",
+    "resumeUnavailable": "Currículo indisponível até validação do arquivo.",
+    "contactPending": "Contato público aguardando confirmação."
+  },
+  "projects": {
+    "qaAutomation": "QA Automation & Performance",
+    "qaAutomationSummary": "Estudo demonstrativo de automação web e performance com dados sintéticos.",
+    "qaAutomationContext": "Demonstração nova, criada para este portfólio, sem métricas de ambiente profissional.",
+    "qaAutomationApproach": "Playwright, TypeScript e k6 organizam verificações funcionais e de performance em exemplos próprios.",
+    "qaAutomationTradeoffs": "A demonstração privilegia rastreabilidade e privacidade; não representa cobertura de um sistema real.",
+    "santiagoTrip": "Santiago Trip 2026",
+    "santiagoTripSummary": "Estudo de caso aguardando confirmação de conteúdo e evidências publicáveis.",
+    "santiagoTripContext": "Conteúdo pendente de validação.",
+    "santiagoTripEvidence": "Capturas e métricas somente após aprovação explícita.",
+    "bigData": "Big Data & Data Quality",
+    "bigDataSummary": "Estudo de caso aguardando evidência verificável.",
+    "bigDataContext": "Nenhuma alegação de cobertura é exibida enquanto a evidência não for localizada.",
+    "olistApi": "Olist API",
+    "olistApiSummary": "Estudo de caso aguardando verificação do repositório.",
+    "olistApiContext": "Nenhuma alegação de testes ou cobertura é exibida nesta fase.",
+    "pending": "Conteúdo aguardando confirmação no inventário.",
+    "pendingTitle": "Conteúdo em validação",
+    "pendingText": "Este estudo de caso só será detalhado após a confirmação dos dados e evidências.",
+    "back": "Voltar aos projetos",
+    "notFoundTitle": "Página não encontrada",
+    "notFoundText": "A rota solicitada não existe neste portfólio.",
+    "demo": "demonstração",
+    "view": "Abrir estudo de caso",
+    "metricPending": "Métrica não exibida sem escopo, data e evidência.",
+    "sectionLabels": {
+      "context": "contexto",
+      "approach": "abordagem",
+      "tradeoffs": "trade-offs",
+      "evidence": "evidência",
+      "qaAutomationContext": "Demonstração nova e sintética.",
+      "qaAutomationApproach": "Abordagem própria com ferramentas de QA.",
+      "qaAutomationTradeoffs": "Decisões e limites da demonstração."
+    }
+  },
+  "footer": "Construído com atenção a qualidade, acessibilidade e privacidade."
+}

@@ -1,0 +1,84 @@
+import type { Project } from "../schema";
+
+export const projects: Project[] = [
+  {
+    slug: "qa-automation-performance",
+    featured: true,
+    status: "demo",
+    stack: ["Playwright", "TypeScript", "k6"],
+    titleKey: "qaAutomation",
+    summaryKey: "qaAutomationSummary",
+    sections: {
+      context: { i18nKey: "qaAutomationContext", verification: "demo" },
+      approach: { i18nKey: "qaAutomationApproach", verification: "demo" },
+      tradeoffs: { i18nKey: "qaAutomationTradeoffs", verification: "demo" },
+    },
+    metrics: [],
+    snippets: [
+      {
+        language: "typescript",
+        isDemo: true,
+        code: `import { test, expect } from "@playwright/test";
+
+test("shows a stable health state", async ({ page }) => {
+  await page.goto("/health");
+  await expect(page.getByRole("status")).toHaveText("ok");
+});`,
+      },
+      {
+        language: "javascript",
+        isDemo: true,
+        code: `import http from "k6/http";
+
+export default function () {
+  http.get(__ENV.BASE_URL + "/health");
+}`,
+      },
+    ],
+  },
+  {
+    slug: "santiago-trip-2026",
+    featured: false,
+    status: "pending",
+    stack: ["Playwright", "TypeScript"],
+    repoVisibility: "private",
+    titleKey: "santiagoTrip",
+    summaryKey: "santiagoTripSummary",
+    sections: {
+      context: { i18nKey: "santiagoTripContext", verification: "pending" },
+      evidence: { i18nKey: "santiagoTripEvidence", verification: "pending" },
+    },
+    metrics: [],
+    snippets: [],
+  },
+  {
+    slug: "big-data-quality",
+    featured: false,
+    status: "pending",
+    stack: ["Data Quality"],
+    titleKey: "bigData",
+    summaryKey: "bigDataSummary",
+    sections: {
+      context: { i18nKey: "bigDataContext", verification: "pending" },
+    },
+    metrics: [],
+    snippets: [],
+  },
+  {
+    slug: "olist-api",
+    featured: false,
+    status: "pending",
+    stack: ["API Testing"],
+    titleKey: "olistApi",
+    summaryKey: "olistApiSummary",
+    sections: {
+      context: { i18nKey: "olistApiContext", verification: "pending" },
+    },
+    metrics: [],
+    snippets: [],
+  },
+];
+
+export function getProject(slug: string) {
+  return projects.find((project) => project.slug === slug);
+}

@@ -1,0 +1,77 @@
+{
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "experience": "Experience",
+    "projects": "Projects",
+    "skills": "Skills",
+    "contact": "Contact"
+  },
+  "header": {
+    "menu": "Open menu",
+    "close": "Close menu",
+    "theme": "Toggle theme",
+    "language": "Português"
+  },
+  "hero": {
+    "eyebrow": "// qa automation engineer",
+    "title": "Quality by evidence.",
+    "text": "A technical portfolio about testing, risk, and verifiable decisions.",
+    "cta": "Explore the work",
+    "secondary": "View projects"
+  },
+  "sections": {
+    "about": "About",
+    "aboutText": "QA Automation Engineer focused on evidence-based quality: making risks visible, automating checks, and communicating technical decisions clearly.",
+    "experience": "Experience",
+    "experienceText": "Company details, dates, and activities remain under validation before anything is published.",
+    "projects": "Projects",
+    "projectsText": "Demonstration and authorized case studies with traceable evidence.",
+    "skills": "Skills",
+    "skillsText": "Automation, APIs, performance, programming, and engineering workflow.",
+    "contact": "Contact",
+    "contactText": "A public channel will be shown when confirmed; this portfolio does not collect data through a form.",
+    "experiencePending": "The professional timeline and dates are awaiting inventory confirmation.",
+    "skillsList": ["Playwright", "TypeScript", "k6", "API testing", "Evidence-based quality"],
+    "resumeTitle": "Resume",
+    "resumePending": "A resume file has not yet been confirmed for publication.",
+    "resumeUnavailable": "Resume unavailable until the file is validated.",
+    "contactPending": "Public contact details are awaiting confirmation."
+  },
+  "projects": {
+    "qaAutomation": "QA Automation & Performance",
+    "qaAutomationSummary": "A demonstration case study of web automation and performance with synthetic data.",
+    "qaAutomationContext": "A new demonstration created for this portfolio, with no professional-environment metrics.",
+    "qaAutomationApproach": "Playwright, TypeScript, and k6 organize functional and performance checks in original examples.",
+    "qaAutomationTradeoffs": "The demonstration favors traceability and privacy; it does not represent coverage of a real system.",
+    "santiagoTrip": "Santiago Trip 2026",
+    "santiagoTripSummary": "A case study awaiting confirmation of publishable content and evidence.",
+    "santiagoTripContext": "Content pending validation.",
+    "santiagoTripEvidence": "Screenshots and metrics only after explicit approval.",
+    "bigData": "Big Data & Data Quality",
+    "bigDataSummary": "A case study awaiting verifiable evidence.",
+    "bigDataContext": "No coverage claim is displayed while evidence is still pending.",
+    "olistApi": "Olist API",
+    "olistApiSummary": "A case study awaiting repository verification.",
+    "olistApiContext": "No testing or coverage claim is displayed in this phase.",
+    "pending": "Content awaiting inventory confirmation.",
+    "pendingTitle": "Content under validation",
+    "pendingText": "This case study will be detailed only after its data and evidence are confirmed.",
+    "back": "Back to projects",
+    "notFoundTitle": "Page not found",
+    "notFoundText": "The requested route does not exist in this portfolio.",
+    "demo": "demonstration",
+    "view": "Open case study",
+    "metricPending": "Metric hidden without scope, date, and evidence.",
+    "sectionLabels": {
+      "context": "context",
+      "approach": "approach",
+      "tradeoffs": "trade-offs",
+      "evidence": "evidence",
+      "qaAutomationContext": "New synthetic demonstration.",
+      "qaAutomationApproach": "Original QA tooling approach.",
+      "qaAutomationTradeoffs": "Demonstration decisions and limits."
+    }
+  },
+  "footer": "Built with care for quality, accessibility, and privacy."
+}

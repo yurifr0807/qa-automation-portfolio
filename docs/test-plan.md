@@ -1,0 +1,67 @@
+# Plano de Testes
+
+## Camadas
+| Camada | Ferramenta | Escopo |
+|---|---|---|
+| Estático | ESLint, Prettier, `tsc` | Qualidade e tipos |
+| Dados | Vitest + Zod | Schema, regra `pending`, paridade PT/EN, métricas com escopo/data/evidência |
+| Unidade/componente | Vitest + RTL | useTheme, useLocale, ProjectCard, MetricList, menu, estados vazio/erro |
+| E2E | Playwright (Chromium, Firefox, WebKit) | Navegação, mobile/desktop, idioma, tema, URL direta, abertura direta e recarregamento de rotas no GitHub Pages, links, currículo, teclado, 404 |
+| Acessibilidade | axe (Playwright) + checklist manual | WCAG 2.2 AA |
+| Desempenho | Lighthouse CI (informativo no início) | Core Web Vitals, orçamento de bundle |
+| Privacidade | `scripts/scan-privacy` | Padrões de token/URL/e-mail, arquivos proibidos, URL do repo privado |
+
+## Ambientes de execução
+Mobile (ex.: 375×667) e desktop (1440×900) em todos os fluxos críticos.
+
+## CI (GitHub Actions, gratuito, sem segredos)
+install → lint → typecheck → unit → build → E2E. Chromium em todo PR; matriz completa na `main` ou agendada. Sem deploy.
+
+## Princípios
+- Nenhuma cobertura ou resultado citado sem ser gerado.
+- Testes E2E usam seletores por role/label, não por classe.
+- Flaky tests tratados com diagnóstico (trace), não com retries cegos.
+- Rastreabilidade: cada CA mapeado a pelo menos um teste.
+
+## Matriz de rastreabilidade CA → teste planejado
+
+| CA | Teste planejado | Camada |
+|---|---|---|
+| CA01 | `e2e_locale_switch_preserves_route_state` | E2E |
+| CA02 | `e2e_reload_preserves_locale_and_theme_without_flash` | E2E |
+| CA03 | `e2e_mobile_menu_keyboard_escape_and_focus_return` | E2E |
+| CA04 | `a11y_visible_focus_on_interactive_elements` | axe + manual |
+| CA05 | `e2e_reduced_motion_has_no_translation` | E2E |
+| CA06 | `e2e_unknown_route_shows_404_and_home_link` | E2E |
+| CA07 | `component_broken_image_renders_error_state` | Unidade/componente |
+| CA08 | `data_metrics_require_scope_date_and_evidence` | Dados |
+| CA09 | `privacy_snippets_forbid_internal_data_and_require_demo_badge` | Dados + privacidade |
+| CA10 | `a11y_main_pages_have_no_critical_or_serious_axe_violations` | axe |
+| CA11 | `privacy_build_excludes_santiago_trip_private_url` | Privacidade |
+| CA12 | `data_pending_content_fails_production_build` | Dados |
+| CA13 | `e2e_resume_button_absent_when_file_is_missing` | E2E |
+| CA14 | `component_external_links_have_safe_rel` | Unidade/componente |
+| CA15 | `data_pt_en_keys_have_parity` | Dados |
+| CA16 | `e2e_responsive_layout_has_no_horizontal_scroll` | E2E |
+| CA17 | `data_new_project_requires_only_project_file` | Dados |
+| CA18 | `e2e_runtime_has_no_external_host_requests` | E2E + privacidade |
+| CA19 | `performance_report_records_core_web_vitals_and_wcag_results` | Desempenho + acessibilidade |
+
+Os nomes acima identificam testes planejados; nenhum resultado de execução é presumido nesta fase.
+
+## Verificações da F0 — resultado real
+
+| Verificação | Resultado | Evidência/limite |
+|---|---|---|
+| Documentos e `AGENTS.md` presentes | PASS | Os oito arquivos documentais esperados foram encontrados; nenhum arquivo foi criado nesta revisão. |
+| D1–D4 registrados | PASS | Decisões atualizadas em `roadmap.md`; D4 também refletido no inventário. |
+| Compatibilidade D2/D3 revisada | PASS (documental) | `architecture.md` registra geração estática, entradas por rota e `404.html` para GitHub Pages. O build ainda não existe para validação operacional. |
+| Cada CA associado a teste | PASS (planejamento) | Matriz CA01–CA19 acima; testes ainda não implementados. |
+| Testes automatizados da aplicação | NÃO EXECUTADO | Não há aplicação, `package.json`, scripts ou comandos F1 no repositório atual. |
+| Revisão de privacidade da documentação | PASS | Não foram encontrados tokens, credenciais, endpoints, URLs do repositório privado Santiago Trip, massa de testes ou dados de produção nos documentos revisados. D4 determina dados sintéticos e exemplos próprios. |
+| Scan automatizado de privacidade | NÃO EXECUTADO | `scripts/scan-privacy` é previsto para a implementação, mas não existe nesta F0 documental. |
+| Dados do inventário | PENDENTE | Itens não confirmados permanecem pendentes conforme `content-inventory.md`; não foram promovidos nem inventados. |
+| Aprovação explícita | PENDENTE | Requisito final de saída da F0; depende do Yuri. |
+
+## Entrada/saída por fase
+Cada fase só encerra com testes da fase verdes e CAs correspondentes verificados.

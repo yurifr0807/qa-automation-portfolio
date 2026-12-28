@@ -1,0 +1,7 @@
+AGENTS.md
+docs/
+node_modules/
+dist/
+.npm-cache/
+dist/
+test-results/
