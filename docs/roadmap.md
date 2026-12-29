@@ -224,6 +224,21 @@ ImplementaÃ§Ã£o local autorizada de uma API sintÃ©tica, suÃ­te Playwrigh
 - MÃ©tricas k6 sÃ³ serÃ£o publicadas apÃ³s execuÃ§Ã£o real com versÃ£o, data, ambiente e saÃ­da registrados.
 - ExecuÃ§Ã£o local real em 29/12/2026, k6 v2.2.0, Windows: smoke 0% de falhas, p95 593,5 µs, 36.972 requisiÃ§Ãµes; load 0% de falhas, p95 997,7 µs, 343.809 requisiÃ§Ãµes. Escopo restrito Ã  API sintÃ©tica em memÃ³ria; nÃ£o sÃ£o SLAs.
 
+### F5.2.3 — Homologação e F5.2.4 — Big Data & Data Quality
+
+A F5.2.3 foi homologada pelo PR #4, merge commit `330d86e`, com CI/CD #16
+aprovado. A F5.2.4 iniciou em worktree local na branch
+`feature/f5-2-4-big-data-quality`.
+
+O estudo Big Data foi construído a partir da análise somente leitura do
+repositório público. O código confirma ETL Python/Pandas, validação de schema,
+tipos, nulos, duplicatas, linhagem, SQL/PostgreSQL, Terraform e testes pytest.
+As fontes registram 99 testes no commit `b28f88d`, 103 aprovados e 1
+deselecionado em reprodução documentada, e a execução local nova obteve 112
+aprovados e 11 skips em `67c3a58`. A evidência de 93 testes não foi localizada.
+Não foram publicados datasets, credenciais ou detalhes pessoais; a execução
+local não acessou banco remoto nem aplicou Terraform.
+
 ## Riscos
 Vazamento de dados de empregador; SEO em SPA; estudos de caso rasos sem material real; excesso de escopo/bundle (Motion, Shiki); flakiness em WebKit/Firefox no CI.
 

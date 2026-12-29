@@ -55,3 +55,12 @@
 - CA-F523-04: rota, reload, troca de idioma, tema, responsividade e Axe têm cobertura automatizada.
 - CA-F523-05: scanner de privacidade não encontra URL privada, credencial ou dado pessoal não autorizado.
 - CA-F523-06: mapa, offline e finanças permanecem explicitamente como limitações do escopo verificado.
+
+## F5.2.4 — Critérios de aceitação
+
+- CA-F524-01: as rotas PT/EN renderizam sem conteúdo privado.
+- CA-F524-02: a página apresenta fluxo ETL, matriz de riscos, snippets, evidências e limitações.
+- CA-F524-03: resultados históricos e locais identificam commit, ambiente e escopo, sem alegação de produção.
+- CA-F524-04: a página é acessível, responsiva, compatível com temas e carregada sob demanda.
+- CA-F524-05: lint, typecheck, testes unitários, privacidade e build permanecem aprovados.
+- CA-F524-06: o projeto original permanece somente leitura e nenhuma operação remota de publicação é feita.

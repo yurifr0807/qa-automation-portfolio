@@ -71,13 +71,14 @@ export default function () {
   },
   {
     slug: "big-data-quality",
-    featured: false,
-    status: "pending",
-    stack: ["Data Quality"],
+    featured: true,
+    status: "confirmed",
+    kind: "big-data-quality-case-study",
+    stack: ["Python", "Pandas", "pytest", "PostgreSQL", "Terraform"],
     titleKey: "bigData",
     summaryKey: "bigDataSummary",
     sections: {
-      context: { i18nKey: "bigDataContext", verification: "pending" },
+      context: { i18nKey: "bigDataContext", verification: "confirmed" },
     },
     metrics: [],
     snippets: [],

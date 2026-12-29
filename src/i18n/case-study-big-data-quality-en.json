@@ -1,0 +1,53 @@
+{
+  "back": "Back to projects",
+  "badge": "Technical case with verified evidence",
+  "title": "Big Data & Data Quality",
+  "summary": "A case study of a Python/Pandas ETL pipeline, data-quality validation, lineage, and relational persistence, presented with sanitized data.",
+  "labels": {
+    "executive": "Executive summary",
+    "context": "Context and objective",
+    "architecture": "Pipeline architecture",
+    "quality": "Data Quality strategy",
+    "matrix": "Validation and risk matrix",
+    "evidence": "Evidence and results",
+    "snippets": "Automation examples",
+    "sql": "SQL and integrity",
+    "limitations": "Limitations",
+    "lessons": "Lessons learned",
+    "source": "Source and traceability",
+    "status": "Status",
+    "scope": "Scope",
+    "value": "Evidence",
+    "pipeline": "ETL flow",
+    "verified": "Verified in code",
+    "historical": "Historical result",
+    "local": "Local execution",
+    "notProduction": "Not production performance"
+  },
+  "executive": "The project implements a batch flow to process tabular input, normalize schemas and categories, validate quality rules, record lineage, and prepare a PostgreSQL load. This page separates implemented capabilities, local execution, and work that depends on external data or services.",
+  "context": "The public repository reviewed read-only describes an academic observatory of aggregated data. To preserve privacy, this page does not publish datasets, researcher names, credentials, connection strings, or operational database details.",
+  "architecture": "Ingestion reads a local source and keeps a manifest; treatment uses Pandas to normalize columns, types, and categories; validation produces a report; lineage records inputs, output, and decisions; the SQL layer uses transactional batch loading and weighted queries.",
+  "quality": "Verified coverage includes required schema, nulls, controlled domains, numeric types, exact duplicates, business rules, small groups for privacy, and load integrity. Substantive missingness is not represented as an absence of structural nulls.",
+  "sql": "Versioned modules include DDL, validation queries, and batch loading. Historical evidence records row and weighted-sum validation; it was not repeated in this run because the treated dataset and DB_* credentials were unavailable.",
+  "limitations": "The clone does not contain Git-ignored raw files, and the local run did not access remote PostgreSQL. The claimed 93-test evidence was not located; versioned sources record 92 as an old expectation, 99 at the reference commit, 103 in documented reproduction, and 112 in the current local run. These counts have different scopes.",
+  "lessons": "Quality results need a commit, environment, data, and scope. Separating unit, integration, and skipped tests prevents an offline run from becoming a production-validation claim.",
+  "source": "Source: code, documentation, and Git history of the public repository reviewed locally. Reviewed 29/12/2026; HEAD 67c3a58; historical reference b28f88d. Scope: versioned files, without raw dataset or remote connection.",
+  "snippets": [
+    { "title": "Schema contract", "code": "validar_schema(df, obrigatorias, nome=\"base\")" },
+    { "title": "Exact duplicates", "code": "df = df.drop_duplicates(keep=\"first\")" },
+    { "title": "Lineage", "code": "linhagem.registrar_linhagem(nome=..., entradas=..., saida=...)" }
+  ],
+  "evidence": [
+    { "label": "Historical validation", "value": "99 passed in 22.48s", "scope": "commit b28f88d" },
+    {
+      "label": "Documented reproduction",
+      "value": "103 passed, 1 deselected in 19.56s",
+      "scope": "without Aiven integration"
+    },
+    {
+      "label": "New local execution",
+      "value": "112 passed, 11 skipped in 12.65s",
+      "scope": "HEAD 67c3a58; Python 3.13.7; DB and data absent"
+    }
+  ]
+}

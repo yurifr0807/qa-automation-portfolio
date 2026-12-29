@@ -31,5 +31,10 @@ export type Project = {
   sections: Record<string, ProjectSection>;
   metrics: ProjectMetric[];
   snippets: ProjectSnippet[];
-  kind?: "standard" | "webkit-case-study" | "performance-case-study" | "santiago-case-study";
+  kind?:
+    | "standard"
+    | "webkit-case-study"
+    | "performance-case-study"
+    | "santiago-case-study"
+    | "big-data-quality-case-study";
 };

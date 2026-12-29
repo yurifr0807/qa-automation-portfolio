@@ -25,6 +25,11 @@ const SantiagoCaseStudyPage = lazy(() =>
     default: module.SantiagoCaseStudyPage,
   })),
 );
+const BigDataQualityCaseStudyPage = lazy(() =>
+  import("../features/projects/BigDataQualityCaseStudyPage").then((module) => ({
+    default: module.BigDataQualityCaseStudyPage,
+  })),
+);
 
 type Locale = "pt" | "en";
 type Copy = typeof pt;
@@ -180,6 +185,10 @@ export function App() {
           ) : project.kind === "santiago-case-study" ? (
             <Suspense fallback={<section className="project-page section-wrap" aria-busy="true" />}>
               <SantiagoCaseStudyPage locale={locale} />
+            </Suspense>
+          ) : project.kind === "big-data-quality-case-study" ? (
+            <Suspense fallback={<section className="project-page section-wrap" aria-busy="true" />}>
+              <BigDataQualityCaseStudyPage locale={locale} />
             </Suspense>
           ) : (
             <ProjectPage project={project} copy={copy.projects} locale={locale} />

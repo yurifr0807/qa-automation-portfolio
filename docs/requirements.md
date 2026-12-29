@@ -61,3 +61,12 @@ Formulário de contato (exigiria backend), status de disponibilidade, barras de 
 - RQ-F523-03: descrever somente funcionalidades verificadas: itinerário, atividades, regras de data/hora, temas, responsividade e automação.
 - RQ-F523-04: não publicar URL privada, dados pessoais da viagem, endereços, reservas, documentos, passagens, valores ou credenciais.
 - RQ-F523-05: manter o conteúdo lazy-loaded, acessível, responsivo, sem dependências novas e dentro do orçamento de bundle.
+
+## F5.2.4 — Big Data & Data Quality
+
+- REQ-F524-01: apresentar uma página PT/EN lazy-loaded sobre o pipeline ETL verificado.
+- REQ-F524-02: diferenciar implementação, evidência histórica, execução local e proposta futura.
+- REQ-F524-03: descrever Data Quality, schema, nulos, duplicidades, SQL, linhagem e riscos sem expor dados brutos.
+- REQ-F524-04: publicar somente métricas com fonte, commit, data, ambiente e escopo.
+- REQ-F524-05: preservar temas, acessibilidade, responsividade, orçamento de bundle e privacidade.
+- REQ-F524-06: não modificar o projeto original, não acessar produção e não executar Terraform apply.

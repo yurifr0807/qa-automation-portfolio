@@ -102,6 +102,14 @@ Cada fase só encerra com testes da fase verdes e CAs correspondentes verificado
 | Privacidade | scan + revisÃ£o | Sem endpoints reais, credenciais ou mÃ©tricas fictÃ­cias |
 
 Comandos: `npm run demo:test`, `node demo/qa-automation-performance/server.mjs`, `npm run demo:k6:smoke` e `npm run demo:k6:load`. Thresholds: `http_req_failed: rate<0.02` e `http_req_duration: p(95)<5000`. A saÃ­da deve ser registrada com data, versÃ£o do k6 e ambiente.
+# F5.2.4 — Big Data & Data Quality
+
+- Unitário: renderização PT/EN, evidências e ausência de dados sensíveis.
+- E2E: navegação, reload, idioma, responsividade e Axe na rota Big Data.
+- Privacidade: scanner sem datasets, credenciais, tokens ou connection strings.
+- Repositório fonte: pytest em cópia isolada, com resultados aprovados, skips e integrações separados.
+- Limitação: não há execução contra PostgreSQL remoto nem aplicação Terraform.
+
 # F5.2.3 — Plano de testes do portfólio
 
 - Unitário: renderização PT/EN, evidências históricas e ausência de detalhes privados.
