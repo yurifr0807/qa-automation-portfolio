@@ -54,3 +54,10 @@ Portfólio estático que comprova competência em QA Automation por estudos de c
 
 ## Fora de escopo
 Formulário de contato (exigiria backend), status de disponibilidade, barras de habilidade, dashboards com métricas inventadas, deploy automático.
+# F5.2.3 — Requisitos do estudo de caso Santiago Trip
+
+- RQ-F523-01: apresentar o estudo em PT/EN por rota dedicada, com navegação de volta e troca de idioma preservando o slug.
+- RQ-F523-02: separar fatos confirmados, limitações e resultados históricos, sempre com versão, commit, data, ambiente e escopo.
+- RQ-F523-03: descrever somente funcionalidades verificadas: itinerário, atividades, regras de data/hora, temas, responsividade e automação.
+- RQ-F523-04: não publicar URL privada, dados pessoais da viagem, endereços, reservas, documentos, passagens, valores ou credenciais.
+- RQ-F523-05: manter o conteúdo lazy-loaded, acessível, responsivo, sem dependências novas e dentro do orçamento de bundle.

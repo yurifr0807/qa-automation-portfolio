@@ -55,3 +55,13 @@ Hero, Sobre (PT/EN), descrições SEO (PT/EN), estudos de caso (PT/EN).
 | Scripts k6 | 🧪 | Smoke/load com metas iniciais, sem SLA |
 | Massa de testes | 🧪 | IDs determinÃ­sticos e limpeza explÃ­cita |
 | MÃ©tricas de performance | ⏳ | NÃ£o publicar sem saÃ­da real, versÃ£o, data e ambiente |
+# F5.2.3 — Inventário sanitizado
+
+| Conteúdo | Status | Fonte/escopo |
+|---|---|---|
+| Título e resumo do caso | confirmado | código e documentação locais |
+| React, TypeScript, Vite, Tailwind, Vitest e Playwright | confirmado | package manifest revisado |
+| Itinerário, atividades e `America/Santiago` | confirmado | domínio e páginas revisados |
+| 32 unit / 26 cenários E2E / 78 execuções / 3 navegadores | confirmado histórico | plano de testes e relatório F1, 30/11/2026, `e274a8b` |
+| Mapa, offline e finanças | limitação | marcados como planejados/não implementados |
+| URL privada, nomes, endereço, reservas, documentos, passagens e valores | excluído | regra de privacidade |

@@ -1,0 +1,105 @@
+{
+  "labels": {
+    "executive": "Executive summary",
+    "context": "Context and objective",
+    "architecture": "Architecture and technology",
+    "features": "Verified features",
+    "strategy": "Quality strategy",
+    "rules": "Business rules",
+    "responsive": "Responsive testing",
+    "timeline": "Quality investigation timeline",
+    "evidence": "Evidence and results",
+    "limitations": "Limitations",
+    "lessons": "Lessons learned",
+    "privacy": "Privacy",
+    "source": "Source and traceability",
+    "coverageMatrix": "Coverage matrix",
+    "area": "Area",
+    "coverage": "Coverage",
+    "status": "Result"
+  },
+  "back": "Back to projects",
+  "verifiedScope": "Verified F1 scope",
+  "title": "Santiago Trip 2026 — Quality & Testing",
+  "summary": "A software quality case study about a private planning application, presented with sanitized product data.",
+  "executive": "The analysis combined source code, documentation, business rules, and automated evidence. The public version describes only the confirmed technical scope and omits the private URL, personal data, and reservation details.",
+  "unitTests": "historical unit tests passed",
+  "e2eScenarios": "historical logical E2E scenarios",
+  "e2eExecutions": "historical E2E executions passed",
+  "browsers": "browsers in the cross-browser matrix",
+  "context": "The application was created as a local itinerary companion. Content uses explicit states — confirmed, estimated, and pending — so planning is not presented as a reservation or completed activity.",
+  "architecture": "React 19, TypeScript 6, Vite 8, and Tailwind 4 organize a hash-routed SPA with typed content and local adapters. Vitest covers the domain; Playwright covers flows, themes, keyboard, responsiveness, and cross-browser behavior. The IANA America/Santiago zone is applied in the clock domain.",
+  "strategy": "The strategy combines domain contract tests with navigation and functional/visual regression checks. The historical scope is version 0.1.0, contentVersion 1, at commit e274a8b; it is not a new run performed in this portfolio worktree.",
+  "features": [
+    {
+      "title": "Itinerary organization",
+      "text": "Seven day summaries, planned activities, pending items, and conflicts shown with source and status.",
+      "status": "confirmed"
+    },
+    {
+      "title": "Date and timezone rules",
+      "text": "Countdown, trip phase, and next activity use America/Santiago independently of the device timezone.",
+      "status": "confirmed"
+    },
+    {
+      "title": "Maps and finance",
+      "text": "Identified as evolution points: the map route and spending module were not implemented in the verified scope.",
+      "status": "limitation"
+    },
+    {
+      "title": "Responsive experience",
+      "text": "Suites verify four widths, two themes, keyboard navigation, no overflow, and Axe audits.",
+      "status": "confirmed"
+    }
+  ],
+  "matrix": [
+    {
+      "area": "Domain",
+      "coverage": "phase, clock, next activity, and dates",
+      "status": "32 unit tests passed"
+    },
+    {
+      "area": "Flows",
+      "coverage": "routes, direct links, reload, and history",
+      "status": "E2E passed"
+    },
+    { "area": "Quality", "coverage": "Axe, keyboard, theme, and storage", "status": "E2E passed" },
+    {
+      "area": "Cross-browser",
+      "coverage": "Chromium, Firefox, and WebKit",
+      "status": "26 scenarios / 78 executions passed"
+    }
+  ],
+  "coverageMatrix": "Historical coverage matrix",
+  "area": "Area",
+  "coverage": "Coverage",
+  "status": "Result",
+  "rules": "Verified rules include avoiding negative countdowns, recognizing the trip interval, excluding activities without a time from next-activity selection, and preserving pending states. Source conflicts are shown rather than resolved by inference.",
+  "responsive": "Responsive validation covered 320, 390, 430, and 1440 pixels in light and dark themes. Historical evidence includes sanitized local captures; no private asset was copied into the portfolio.",
+  "timeline": [
+    {
+      "title": "Modeling",
+      "text": "typed domain for days, activities, evidence, and trip phases.",
+      "status": "confirmed"
+    },
+    {
+      "title": "Automation",
+      "text": "E2E scenarios covering routes, themes, accessibility, responsiveness, and timezones.",
+      "status": "confirmed"
+    },
+    {
+      "title": "Stabilization",
+      "text": "the initial run had two Firefox page-creation timeouts with three workers; configuration moved to one worker and the final run passed.",
+      "status": "confirmed"
+    }
+  ],
+  "evidence": "Local project documentation records 32/32 unit tests and 78/78 E2E executions: 26 logical scenarios run in each of the three browsers after execution stabilization. The scope was verified in the F1 report and test plan, dated 2026-11-30.",
+  "limitations": "The source repository remains private and is not linked. The map, offline mode, and finance module were planned for later phases. Metrics are historical and scoped to the stated version and commit; they do not represent production and were not reproduced in this portfolio implementation.",
+  "lessons": "Separating facts, hypotheses, and pending work improves product and evidence reliability. Test-environment diagnosis is also quality work: the one-worker change is documented as execution stabilization, not as a way to hide failures.",
+  "privacy": "Personal travel details, private URL, addresses, names, reservations, documents, tickets, amounts, and credentials were excluded. This case exposes technical capabilities and authorized aggregate results only.",
+  "source": "Source: local documentation and source reviewed on",
+  "historicalEvidence": "historical evidence dated",
+  "version": "version",
+  "commit": "commit",
+  "notRerun": "The private project suite was not rerun in this worktree."
+}

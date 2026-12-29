@@ -63,3 +63,9 @@ Os thresholds (`http_req_failed < 2%` e p95 `< 5s`) sÃ£o metas de laboratÃ³r
 A F5.1 — Identidade Profissional — foi integrada à `main` pelo merge commit `6c9ca17`, após o PR #1 e CI/CD #9 aprovado. A F5.2.1 adiciona o estudo real [Playwright, WebKit & CI/CD](./src/features/projects/WebkitCaseStudyPage.tsx), com investigação bilíngue, matriz de ambientes, timeline, evidências e referências upstream. A investigação assistida em Debian 13 é identificada como complementar e não é confundida com o Ubuntu 24.04 do GitHub Actions.
 
 Currículos continuam pendentes. F5.2.2, F5.2.3, F5.2.4, F5.3 e F5.4 permanecem fora do escopo desta etapa.
+
+## F5.2.3 — Santiago Trip 2026
+
+O catálogo inclui um estudo de caso bilíngue de qualidade de software baseado em uma aplicação privada analisada localmente. O conteúdo público é sanitizado: não expõe a URL do repositório, dados pessoais da viagem, endereços, reservas, documentos ou credenciais.
+
+O escopo verificado é a versão `0.1.0`, `contentVersion 1`, commit `e274a8b`: documentação local registra `32/32` testes unitários e `78/78` execuções E2E, correspondentes a 26 cenários lógicos executados em Chromium, Firefox e WebKit após a estabilização para um worker. Esses resultados são históricos, datados de 30/11/2026, não são métricas de produção e não foram reproduzidos nesta worktree.
