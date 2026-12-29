@@ -37,3 +37,13 @@
 | F5.2.1-CA05 | A rota do estudo recarrega, preserva idioma/tema, não gera scroll horizontal em mobile e não solicita hosts externos em runtime | RF16, RNF01, RNF05 |
 | F5.2.1-CA06 | Os links dos issues #37766 e #43949 são acessíveis, identificáveis e permitidos pelo scanner de privacidade | RF15, RNF06 |
 | F5.2.1-CA07 | Trechos exibidos correspondem à configuração/workflow reais e não expõem tokens, caminhos pessoais ou traces brutos | RF15, RNF06 |
+## F5.2.2 â€” CritÃ©rios de aceitaÃ§Ã£o
+
+| ID | CritÃ©rio | Req. |
+|---|---|---|
+| F5.2.2-CA01 | PÃ¡gina QA Automation & Performance em PT/EN como demonstraÃ§Ã£o sintÃ©tica | F522-RF05 |
+| F5.2.2-CA02 | API local cobre CRUD, validaÃ§Ã£o, inexistÃªncia e contratos JSON | F522-RF01, F522-RF02 |
+| F5.2.2-CA03 | SuÃ­te separada usa massa determinÃ­stica e limpeza | F522-RF03 |
+| F5.2.2-CA04 | k6 possui smoke/load, VUs, ramp-up/ramp-down e thresholds | F522-RF04 |
+| F5.2.2-CA05 | Metas nÃ£o sÃ£o resultados sem evidÃªncia de execuÃ§Ã£o | F522-RF05 |
+| F5.2.2-CA06 | Temas, i18n, acessibilidade, responsividade e bundle preservados | F522-RF06 |

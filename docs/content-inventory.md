@@ -46,3 +46,12 @@ Hero, Sobre (PT/EN), descrições SEO (PT/EN), estudos de caso (PT/EN).
 - Confirmado no contexto do proprietário, com origem identificada: investigação controlada assistida por IA em Debian 13, com reprodução na versão antiga e cinco repetições/oito cenários aprovados na versão atualizada.
 - Limitação: a investigação Debian 13 é complementar e não representa o runner Ubuntu 24.04 do GitHub Actions. Traces brutos, logs, caminhos pessoais e dados de empregadores não serão publicados.
 - Referências externas aprovadas: Playwright issues [#37766](https://github.com/microsoft/playwright/issues/37766) e [#43949](https://github.com/microsoft/playwright/issues/43949).
+## F5.2.2 â€” ConteÃºdo demonstrativo
+
+| Item | Status | ObservaÃ§Ã£o |
+|---|---|---|
+| API de documentos | 🧪 | ServiÃ§o local, efÃªmero, sintÃ©tico e sem dependÃªncias externas |
+| CenÃ¡rios Playwright | 🧪 | Sete cenÃ¡rios; resultado sÃ³ apÃ³s execuÃ§Ã£o real |
+| Scripts k6 | 🧪 | Smoke/load com metas iniciais, sem SLA |
+| Massa de testes | 🧪 | IDs determinÃ­sticos e limpeza explÃ­cita |
+| MÃ©tricas de performance | ⏳ | NÃ£o publicar sem saÃ­da real, versÃ£o, data e ambiente |

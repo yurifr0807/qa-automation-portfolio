@@ -13,7 +13,10 @@
     "build:serve": "node scripts/serve-dist.mjs",
     "lighthouse": "node scripts/run-lighthouse.mjs",
     "scan:privacy": "node scripts/scan-privacy.mjs",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "demo:test": "playwright test --config demo/qa-automation-performance/playwright.config.ts",
+    "demo:k6:smoke": "k6 run demo/qa-automation-performance/k6-smoke.js",
+    "demo:k6:load": "k6 run demo/qa-automation-performance/k6-load.js"
   },
   "dependencies": {
     "@vitejs/plugin-react": "6.3.1",

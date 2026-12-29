@@ -23,17 +23,35 @@ describe("F1 application shell", () => {
     expect(screen.getByRole("heading", { name: "Yuri Figueiredo Ribeiro" })).toBeInTheDocument();
   });
 
-  it("renders the demo case study and its visible demo badges", () => {
+  it("renders the demo case study and its visible demo badges", async () => {
     render(
       <MemoryRouter initialEntries={["/pt/projects/qa-automation-performance"]}>
         <App />
       </MemoryRouter>,
     );
-    expect(
-      screen.getByRole("heading", { name: "QA Automation & Performance" }),
-    ).toBeInTheDocument();
-    expect(screen.getAllByText("demonstração").length).toBeGreaterThan(0);
-    expect(screen.getByText("Abordagem própria com ferramentas de QA.")).toBeInTheDocument();
+    await waitFor(() =>
+      expect(
+        screen.getByRole("heading", { name: "QA Automation & Performance" }),
+      ).toBeInTheDocument(),
+    );
+    expect(screen.getByText("Estudo demonstrativo")).toBeInTheDocument();
+    expect(screen.getByText(/API local/)).toBeInTheDocument();
+  });
+
+  it("renders the QA automation performance case study in both locales", async () => {
+    render(
+      <MemoryRouter initialEntries={["/pt/projects/qa-automation-performance"]}>
+        <App />
+      </MemoryRouter>,
+    );
+    await waitFor(() =>
+      expect(
+        screen.getByRole("heading", { name: "QA Automation & Performance" }),
+      ).toBeInTheDocument(),
+    );
+    expect(screen.getByText(/Ambiente demonstrativo/)).toBeInTheDocument();
+    expect(screen.getByRole("table")).toBeInTheDocument();
+    expect(screen.getByText(/cenários Playwright/)).toBeInTheDocument();
   });
 
   it("does not expose unconfirmed project details", () => {

@@ -90,3 +90,15 @@ Rastreabilidade: F5.2.1-CA01–CA07 são cobertos pelo novo teste unitário do e
 
 ## Entrada/saída por fase
 Cada fase só encerra com testes da fase verdes e CAs correspondentes verificados.
+## F5.2.2 â€” QA Automation & Performance
+
+| Cobertura | Ferramenta | EvidÃªncia esperada |
+|---|---|---|
+| API local sintÃ©tica | Node.js | Health, CRUD, 400/404 e erros estruturados |
+| Contratos e regras | Playwright request | Status HTTP, JSON e fluxo completo |
+| IndependÃªncia e massa | Playwright | IDs determinÃ­sticos e DELETE por cenÃ¡rio |
+| Smoke/load | k6 | VUs, ramp-up/ramp-down, erro, p95 e throughput |
+| PÃ¡gina bilÃ­ngue | Vitest/RTL + E2E | PT/EN, tema, acessibilidade e responsividade |
+| Privacidade | scan + revisÃ£o | Sem endpoints reais, credenciais ou mÃ©tricas fictÃ­cias |
+
+Comandos: `npm run demo:test`, `node demo/qa-automation-performance/server.mjs`, `npm run demo:k6:smoke` e `npm run demo:k6:load`. Thresholds: `http_req_failed: rate<0.02` e `http_req_duration: p(95)<5000`. A saÃ­da deve ser registrada com data, versÃ£o do k6 e ambiente.

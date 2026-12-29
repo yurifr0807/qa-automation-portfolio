@@ -155,4 +155,43 @@ test.describe("F4 public static site", () => {
     await page.reload();
     expect(externalRequests).toEqual([]);
   });
+
+  test("renders the QA Automation & Performance case study in both locales", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+
+    for (const locale of ["pt", "en"] as const) {
+      await page.goto(`${locale}/projects/qa-automation-performance`);
+      await expect(page.getByRole("heading", { name: "QA Automation & Performance" })).toBeVisible();
+      await expect(
+        page.getByText(locale === "pt" ? "Estudo demonstrativo" : "Demonstration case study"),
+      ).toBeVisible();
+      await expect(
+        page.getByRole("heading", {
+          name: locale === "pt" ? "Resumo executivo" : "Executive summary",
+        }),
+      ).toBeVisible();
+      await expect(
+        page.getByRole("heading", {
+          name: locale === "pt" ? "Estratégia de performance" : "Performance strategy",
+        }),
+      ).toBeVisible();
+      await expect(page.getByRole("table")).toBeVisible();
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+        390,
+      );
+
+      const results = await new AxeBuilder({ page }).analyze();
+      const blocking = results.violations.filter((violation) =>
+        ["serious", "critical"].includes(violation.impact ?? ""),
+      );
+      expect(blocking, `${locale} performance case study axe violations`).toEqual([]);
+
+      await page.getByRole("link", { name: locale === "pt" ? /English/ : /Português/ }).click();
+      await expect(page).toHaveURL(
+        locale === "pt"
+          ? /\/en\/projects\/qa-automation-performance\/?$/
+          : /\/pt\/projects\/qa-automation-performance\/?$/,
+      );
+    }
+  });
 });

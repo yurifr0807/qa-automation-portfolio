@@ -193,6 +193,21 @@ Conforme [AGENTS.md](../AGENTS.md) e [test-plan.md](test-plan.md), o encerrament
 
 Os resultados da verificação documental estão registrados em [test-plan.md](test-plan.md). A aprovação explícita continua sendo o único bloqueio de decisão após esta atualização.
 
+### HomologaÃ§Ã£o da F5.2.1
+
+A F5.2.1 foi homologada e integrada Ã  `main` pelo PR #2, merge commit `2975975`, com os jobs `quality` e `deploy` aprovados.
+
+### F5.2.2 â€” QA Automation & Performance
+
+ImplementaÃ§Ã£o local autorizada de uma API sintÃ©tica, suÃ­te Playwright separada e scripts k6. A infraestrutura CI/CD e a configuraÃ§Ã£o Playwright principal permanecem inalteradas; a API nÃ£o Ã© iniciada pelo site publicado.
+
+- API Node.js efÃªmera em `127.0.0.1:4174`, com health, CRUD, validaÃ§Ã£o, 404 e contratos JSON.
+- Sete cenÃ¡rios Playwright com IDs determinÃ­sticos e limpeza explÃ­cita.
+- Smoke k6 de 1 VU/10 s e load com ramp-up, 5 VUs e ramp-down.
+- Metas demonstrativas: erro `< 2%` e p95 `< 5 s`; nÃ£o sÃ£o SLAs nem mÃ©tricas profissionais.
+- MÃ©tricas k6 sÃ³ serÃ£o publicadas apÃ³s execuÃ§Ã£o real com versÃ£o, data, ambiente e saÃ­da registrados.
+- ExecuÃ§Ã£o local real em 29/12/2026, k6 v2.2.0, Windows: smoke 0% de falhas, p95 593,5 µs, 36.972 requisiÃ§Ãµes; load 0% de falhas, p95 997,7 µs, 343.809 requisiÃ§Ãµes. Escopo restrito Ã  API sintÃ©tica em memÃ³ria; nÃ£o sÃ£o SLAs.
+
 ## Riscos
 Vazamento de dados de empregador; SEO em SPA; estudos de caso rasos sem material real; excesso de escopo/bundle (Motion, Shiki); flakiness em WebKit/Firefox no CI.
 

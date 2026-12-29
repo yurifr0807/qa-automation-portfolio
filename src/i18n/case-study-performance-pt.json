@@ -1,0 +1,64 @@
+{
+  "title": "QA Automation & Performance",
+  "summary": "Ambiente demonstrativo reproduzível para automação E2E, API REST e performance com dados sintéticos.",
+  "demo": "Estudo demonstrativo",
+  "back": "Voltar aos projetos",
+  "labels": {
+    "executive": "Resumo executivo",
+    "context": "Contexto e objetivo",
+    "architecture": "Arquitetura do ambiente",
+    "strategy": "Estratégia de testes",
+    "matrix": "Matriz de cenários",
+    "data": "Massa de testes e limpeza",
+    "performance": "Estratégia de performance",
+    "evidence": "Evidências coletadas",
+    "limitations": "Resultados e limitações",
+    "lessons": "Lições aprendidas",
+    "code": "Snippets implementados",
+    "tool": "Ferramenta",
+    "environment": "Ambiente",
+    "scope": "Escopo",
+    "scenario": "Cenário",
+    "status": "Status",
+    "goal": "Meta configurada",
+    "measured": "Resultado medido"
+  },
+  "executive": "O caso implementa uma API local de gerenciamento de documentos e uma suíte separada de Playwright para demonstrar criação, consulta, listagem, exclusão, validação de campos, contratos JSON e independência dos testes. Scripts k6 preparam smoke e load tests sem chamar serviços externos.",
+  "context": "A aplicação demonstrativa é sintética, efêmera e executada somente em 127.0.0.1:4174. O fluxo genérico não representa sistemas ou regras de empregadores. A API mantém os documentos em memória e oferece health check, CRUD mínimo, respostas HTTP e mensagens de erro previsíveis.",
+  "architecture": "O servidor Node.js usa apenas módulos nativos. A suíte Playwright inicia o servidor por webServer, usa request context e encerra o processo ao finalizar. Os scripts k6 recebem BASE_URL opcional e exercitam o mesmo serviço local. Nenhuma API demonstrativa é iniciada pelo site publicado.",
+  "strategy": "Os cenários combinam casos positivos e negativos: contrato de sucesso, campos obrigatórios, registro inexistente, leitura/listagem, exclusão e fluxo completo. Cada cenário usa um identificador determinístico e remove os dados que criou, evitando dependência de ordem ou estado compartilhado.",
+  "data": "A massa é criada pelo helper documentFor com IDs estáveis por cenário. O teste usa o registro apenas durante o caso e chama DELETE ao final. Como o armazenamento é em memória, encerrar o servidor descarta a massa; execuções interrompidas devem ser limpas encerrando o processo local.",
+  "performance": "O smoke usa 1 usuário virtual por 10 segundos. O load faz ramp-up para 2 VUs, sustenta 5 VUs e faz ramp-down para zero em 40 segundos. As metas demonstrativas são taxa de falhas abaixo de 2% e p95 abaixo de 5 segundos; não são SLAs nem resultados de uma empresa.",
+  "evidence": "Execução local real em 29/12/2026 com k6 v2.2.0: smoke registrou 0% de falhas, p95 de 593,5 µs e 36.972 requisições; load registrou 0% de falhas, p95 de 997,7 µs e 343.809 requisições. Escopo: API sintética em memória no Windows; os números não são SLAs.",
+  "limitations": "O ambiente não mede uma infraestrutura distribuída, persistência, concorrência real ou capacidade de produção. A versão local do k6 e a data de cada execução precisam ser registradas junto dos resultados. A demonstração não substitui critérios de performance de um produto real.",
+  "lessons": "Contratos JSON e códigos HTTP tornam falhas de API observáveis; massa determinística reduz flakiness; limpeza explícita mantém independência; thresholds precisam de contexto para não serem confundidos com garantia operacional.",
+  "matrix": {
+    "api": {
+      "environment": "Node.js local",
+      "tool": "HTTP API",
+      "scope": "Serviço sintético em memória"
+    },
+    "functional": {
+      "environment": "Demo local",
+      "tool": "Playwright + TypeScript",
+      "scope": "7 cenários de API"
+    },
+    "smoke": { "environment": "Demo local", "tool": "k6 smoke", "scope": "1 VU / 10 s" },
+    "load": { "environment": "Demo local", "tool": "k6 load", "scope": "2 → 5 VUs / 40 s" }
+  },
+  "scenarios": {
+    "health": { "name": "Health check", "result": "HTTP 200 e contrato de serviço" },
+    "create": { "name": "Criação válida", "result": "HTTP 201 e documento retornado" },
+    "validation": { "name": "Campos obrigatórios", "result": "HTTP 400 e erro estruturado" },
+    "listRead": { "name": "Listagem e consulta", "result": "HTTP 200, count e registro" },
+    "notFound": { "name": "Registro inexistente", "result": "HTTP 404 e código de domínio" },
+    "delete": { "name": "Exclusão", "result": "HTTP 200 e confirmação de remoção" },
+    "completeFlow": {
+      "name": "Fluxo completo",
+      "result": "Criar → consultar → excluir → confirmar 404"
+    }
+  },
+  "snippets": { "playwright": "Contrato Playwright", "k6": "Carga k6" },
+  "goalValue": "< 2% falhas · p95 < 5 s",
+  "measuredValue": "Smoke: 0% / p95 593,5 µs · Load: 0% / p95 997,7 µs"
+}
