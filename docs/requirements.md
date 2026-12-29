@@ -41,5 +41,16 @@ Portfólio estático que comprova competência em QA Automation por estudos de c
 | RNF07 | Orçamento de bundle definido na F1 e checado no CI |
 | RNF08 | Motion discreto, apenas `transform`/`opacity`, com `prefers-reduced-motion` |
 
+## F5.2.2 â€” QA Automation & Performance
+
+| ID | Requisito | VerificaÃ§Ã£o |
+|---|---|---|
+| F522-RF01 | API local isolada para documentos sintÃ©ticos | Servidor demo e health check |
+| F522-RF02 | CRUD, validaÃ§Ã£o, inexistÃªncia e contratos JSON | SuÃ­te Playwright demo |
+| F522-RF03 | Massa determinÃ­stica e limpeza | IDs estÃ¡veis e DELETE |
+| F522-RF04 | Smoke/load k6 sem endpoints externos | Scripts k6 e README |
+| F522-RF05 | Metas separadas de resultados medidos | PÃ¡gina e documentaÃ§Ã£o |
+| F522-RF06 | Preservar i18n, temas, acessibilidade e bundle | Checks existentes e build |
+
 ## Fora de escopo
 Formulário de contato (exigiria backend), status de disponibilidade, barras de habilidade, dashboards com métricas inventadas, deploy automático.

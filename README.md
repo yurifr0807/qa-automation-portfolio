@@ -45,6 +45,21 @@ Consulte `docs/architecture.md`, `docs/requirements.md`, `docs/acceptance-criter
 
 ## Estado atual
 
+### F5.2.2 local
+
+A F5.2.1 foi homologada e integrada Ã  `main` pelo PR #2, merge commit `2975975`, com quality e deploy aprovados. A F5.2.2 estÃ¡ em implementaÃ§Ã£o local nesta branch, sem commit, push, PR, merge ou deploy autorizados.
+
+O ambiente demonstrativo usa uma API sintÃ©tica em `127.0.0.1:4174`, Playwright separado e k6 local:
+
+```bash
+npm run demo:test
+node demo/qa-automation-performance/server.mjs
+npm run demo:k6:smoke
+npm run demo:k6:load
+```
+
+Os thresholds (`http_req_failed < 2%` e p95 `< 5s`) sÃ£o metas de laboratÃ³rio, nÃ£o resultados medidos nem SLAs.
+
 A F5.1 — Identidade Profissional — foi integrada à `main` pelo merge commit `6c9ca17`, após o PR #1 e CI/CD #9 aprovado. A F5.2.1 adiciona o estudo real [Playwright, WebKit & CI/CD](./src/features/projects/WebkitCaseStudyPage.tsx), com investigação bilíngue, matriz de ambientes, timeline, evidências e referências upstream. A investigação assistida em Debian 13 é identificada como complementar e não é confundida com o Ubuntu 24.04 do GitHub Actions.
 
 Currículos continuam pendentes. F5.2.2, F5.2.3, F5.2.4, F5.3 e F5.4 permanecem fora do escopo desta etapa.

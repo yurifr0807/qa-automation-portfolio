@@ -356,7 +356,7 @@ h1 {
 }
 .code-header {
   padding: 0.65rem 0.8rem;
-  color: var(--text-muted);
+  color: #cbd5e1;
   font-family: "JetBrains Mono", ui-monospace, monospace;
   font-size: 0.7rem;
 }

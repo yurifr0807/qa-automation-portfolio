@@ -5,6 +5,7 @@ export const projects: Project[] = [
     slug: "qa-automation-performance",
     featured: true,
     status: "demo",
+    kind: "performance-case-study",
     stack: ["Playwright", "TypeScript", "k6"],
     titleKey: "qaAutomation",
     summaryKey: "qaAutomationSummary",

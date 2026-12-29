@@ -15,6 +15,11 @@ const WebkitCaseStudyPage = lazy(() =>
     default: module.WebkitCaseStudyPage,
   })),
 );
+const PerformanceCaseStudyPage = lazy(() =>
+  import("../features/projects/PerformanceCaseStudyPage").then((module) => ({
+    default: module.PerformanceCaseStudyPage,
+  })),
+);
 
 type Locale = "pt" | "en";
 type Copy = typeof pt;
@@ -162,6 +167,10 @@ export function App() {
           project.kind === "webkit-case-study" ? (
             <Suspense fallback={<section className="project-page section-wrap" aria-busy="true" />}>
               <WebkitCaseStudyPage locale={locale} />
+            </Suspense>
+          ) : project.kind === "performance-case-study" ? (
+            <Suspense fallback={<section className="project-page section-wrap" aria-busy="true" />}>
+              <PerformanceCaseStudyPage locale={locale} />
             </Suspense>
           ) : (
             <ProjectPage project={project} copy={copy.projects} locale={locale} />
