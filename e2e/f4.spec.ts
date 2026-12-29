@@ -161,7 +161,9 @@ test.describe("F4 public static site", () => {
 
     for (const locale of ["pt", "en"] as const) {
       await page.goto(`${locale}/projects/qa-automation-performance`);
-      await expect(page.getByRole("heading", { name: "QA Automation & Performance" })).toBeVisible();
+      await expect(
+        page.getByRole("heading", { name: "QA Automation & Performance" }),
+      ).toBeVisible();
       await expect(
         page.getByText(locale === "pt" ? "Estudo demonstrativo" : "Demonstration case study"),
       ).toBeVisible();
