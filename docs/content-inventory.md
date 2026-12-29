@@ -55,6 +55,13 @@ Hero, Sobre (PT/EN), descrições SEO (PT/EN), estudos de caso (PT/EN).
 | Scripts k6 | 🧪 | Smoke/load com metas iniciais, sem SLA |
 | Massa de testes | 🧪 | IDs determinÃ­sticos e limpeza explÃ­cita |
 | MÃ©tricas de performance | ⏳ | NÃ£o publicar sem saÃ­da real, versÃ£o, data e ambiente |
+# F5.2.4 — Big Data & Data Quality
+
+- Fonte: repositório público analisado localmente em 29/12/2026; HEAD `67c3a58`; referência histórica `b28f88d`.
+- Conteúdo publicado: ETL, Data Quality, linhagem, SQL, riscos, snippets sanitizados e resultados com escopo.
+- Não publicar: datasets brutos, nomes de pesquisadores, credenciais, tokens, connection strings e URLs operacionais.
+- Contagens: 99 histórico, 103/1 reprodução documentada e 112/11 execução local; 93 não confirmado.
+
 # F5.2.3 — Inventário sanitizado
 
 | Conteúdo | Status | Fonte/escopo |

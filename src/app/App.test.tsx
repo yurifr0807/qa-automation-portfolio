@@ -141,4 +141,25 @@ describe("F1 application shell", () => {
       unmount();
     }
   });
+
+  it("renders the Big Data and Data Quality case study in both locales with scoped evidence", async () => {
+    for (const [path, heading, evidence] of [
+      ["/pt/projects/big-data-quality", "Big Data & Data Quality", /112 passed/],
+      ["/en/projects/big-data-quality", "Big Data & Data Quality", /112 passed/],
+    ] as const) {
+      const { unmount } = render(
+        <MemoryRouter initialEntries={[path]}>
+          <App />
+        </MemoryRouter>,
+      );
+      await waitFor(() =>
+        expect(screen.getByRole("heading", { name: heading })).toBeInTheDocument(),
+      );
+      expect(screen.getByText(evidence, { selector: "strong" })).toBeInTheDocument();
+      expect(screen.getByRole("table")).toBeInTheDocument();
+      expect(screen.getAllByLabelText(/ETL/)[0]).toBeInTheDocument();
+      expect(screen.queryByText(/senha|credencial|Bearer\s/i)).toBeNull();
+      unmount();
+    }
+  });
 });

@@ -1,0 +1,56 @@
+{
+  "back": "Voltar aos projetos",
+  "badge": "Caso técnico com evidências verificadas",
+  "title": "Big Data & Data Quality",
+  "summary": "Estudo de caso sobre um pipeline ETL em Python/Pandas, validações de qualidade, linhagem e persistência relacional, apresentado com dados sanitizados.",
+  "labels": {
+    "executive": "Resumo executivo",
+    "context": "Contexto e objetivo",
+    "architecture": "Arquitetura do pipeline",
+    "quality": "Estratégia de Data Quality",
+    "matrix": "Matriz de validações e riscos",
+    "evidence": "Evidências e resultados",
+    "snippets": "Exemplos de automação",
+    "sql": "SQL e integridade",
+    "limitations": "Limitações",
+    "lessons": "Lições aprendidas",
+    "source": "Fonte e rastreabilidade",
+    "status": "Status",
+    "scope": "Escopo",
+    "value": "Evidência",
+    "pipeline": "Fluxo ETL",
+    "verified": "Verificado no código",
+    "historical": "Resultado histórico",
+    "local": "Execução local",
+    "notProduction": "Não é desempenho de produção"
+  },
+  "executive": "O projeto implementa um fluxo batch para tratar uma fonte tabular, normalizar schemas e categorias, validar regras de qualidade, registrar linhagem e preparar uma carga PostgreSQL. A página diferencia o que está implementado do que foi executado localmente e do que permanece dependente de dados ou serviços externos.",
+  "context": "O repositório público analisado em modo somente leitura descreve um observatório acadêmico de dados agregados. Para preservar privacidade, esta página não publica datasets, nomes de pesquisadores, credenciais, connection strings ou detalhes operacionais do serviço de banco.",
+  "architecture": "A ingestão lê uma fonte local e mantém manifesto; o tratamento usa Pandas para padronizar colunas, tipos e categorias; a validação produz relatório; a linhagem registra entradas, saída e decisões; a camada SQL usa carga transacional e consultas ponderadas.",
+  "quality": "A cobertura verificada inclui schema obrigatório, nulos, domínios controlados, tipos numéricos, duplicatas exatas, regras de negócio, grupos pequenos para privacidade e integridade da carga. Missingness substantivo não é tratado como ausência de nulos estruturais.",
+  "sql": "Os módulos versionados incluem DDL, consultas de validação e carga em lotes. A evidência histórica registra uma validação de linhas e soma ponderada; essa etapa não foi repetida nesta execução porque não havia base tratada nem credenciais DB_* disponíveis.",
+  "limitations": "O clone não contém os arquivos brutos ignorados pelo Git e a execução local não acessou PostgreSQL remoto. A evidência de 93 testes não foi localizada; fontes versionadas registram 92 como expectativa antiga, 99 no commit de referência, 103 em reprodução documentada e 112 na execução local atual. Esses números têm escopos diferentes.",
+  "lessons": "Resultados de qualidade precisam de commit, ambiente, dados e escopo. Separar testes unitários, integração e skips evita transformar uma execução offline em alegação de validação de produção.",
+  "source": "Fonte: código, documentação e histórico Git do repositório público analisado localmente. Revisão em 29/12/2026; HEAD 67c3a58; referência histórica b28f88d. Escopo: arquivos versionados, sem dataset bruto e sem conexão remota.",
+  "snippets": [
+    { "title": "Contrato de schema", "code": "validar_schema(df, obrigatorias, nome=\"base\")" },
+    { "title": "Duplicatas exatas", "code": "df = df.drop_duplicates(keep=\"first\")" },
+    {
+      "title": "Linhagem",
+      "code": "linhagem.registrar_linhagem(nome=..., entradas=..., saida=...)"
+    }
+  ],
+  "evidence": [
+    { "label": "Validação histórica", "value": "99 passed in 22.48s", "scope": "commit b28f88d" },
+    {
+      "label": "Reprodução documentada",
+      "value": "103 passed, 1 deselected in 19.56s",
+      "scope": "sem integração Aiven"
+    },
+    {
+      "label": "Execução local nova",
+      "value": "112 passed, 11 skipped in 12.65s",
+      "scope": "HEAD 67c3a58; Python 3.13.7; DB e dados ausentes"
+    }
+  ]
+}

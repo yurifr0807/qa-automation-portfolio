@@ -241,4 +241,41 @@ test.describe("F4 public static site", () => {
       );
     }
   });
+
+  test("renders the Big Data quality case study in PT/EN with evidence and responsive layout", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    for (const locale of ["pt", "en"] as const) {
+      await page.goto(`${locale}/projects/big-data-quality`);
+      await expect(page.getByRole("heading", { name: "Big Data & Data Quality" })).toBeVisible();
+      await expect(
+        page.getByRole("heading", {
+          name: locale === "pt" ? "Estratégia de Data Quality" : "Data Quality strategy",
+        }),
+      ).toBeVisible();
+      await expect(page.getByRole("table")).toBeVisible();
+      await expect(page.getByRole("region", { name: /ETL/ })).toBeVisible();
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+        390,
+      );
+
+      const results = await new AxeBuilder({ page }).analyze();
+      expect(
+        results.violations.filter((violation) =>
+          ["serious", "critical"].includes(violation.impact ?? ""),
+        ),
+        `${locale} Big Data case study axe violations`,
+      ).toEqual([]);
+
+      await page.reload();
+      await expect(page.locator("html")).toHaveAttribute("lang", locale === "pt" ? "pt-BR" : "en");
+      await page.getByRole("link", { name: locale === "pt" ? /English/ : /Português/ }).click();
+      await expect(page).toHaveURL(
+        locale === "pt"
+          ? /\/en\/projects\/big-data-quality\/?$/
+          : /\/pt\/projects\/big-data-quality\/?$/,
+      );
+    }
+  });
 });

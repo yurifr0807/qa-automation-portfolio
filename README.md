@@ -69,3 +69,15 @@ Currículos continuam pendentes. F5.2.2, F5.2.3, F5.2.4, F5.3 e F5.4 permanecem 
 O catálogo inclui um estudo de caso bilíngue de qualidade de software baseado em uma aplicação privada analisada localmente. O conteúdo público é sanitizado: não expõe a URL do repositório, dados pessoais da viagem, endereços, reservas, documentos ou credenciais.
 
 O escopo verificado é a versão `0.1.0`, `contentVersion 1`, commit `e274a8b`: documentação local registra `32/32` testes unitários e `78/78` execuções E2E, correspondentes a 26 cenários lógicos executados em Chromium, Firefox e WebKit após a estabilização para um worker. Esses resultados são históricos, datados de 30/11/2026, não são métricas de produção e não foram reproduzidos nesta worktree.
+
+## F5.2.4 — Big Data & Data Quality (implementação local)
+
+Estudo de caso bilíngue baseado na análise somente leitura do repositório público
+`projeto-big-data`. A página descreve ETL com Python/Pandas, Data Quality,
+linhagem, SQL/PostgreSQL e Terraform sem publicar datasets, credenciais ou
+connection strings.
+
+As evidências têm escopos distintos: `99 passed` no commit histórico `b28f88d`,
+`103 passed, 1 deselected` na reprodução documentada e `112 passed, 11 skipped`
+na execução local em `67c3a58` com Python 3.13.7, sem dados brutos e sem banco
+remoto. A contagem histórica de 93 testes não foi localizada em fonte verificável.
