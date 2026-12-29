@@ -102,3 +102,11 @@ Cada fase só encerra com testes da fase verdes e CAs correspondentes verificado
 | Privacidade | scan + revisÃ£o | Sem endpoints reais, credenciais ou mÃ©tricas fictÃ­cias |
 
 Comandos: `npm run demo:test`, `node demo/qa-automation-performance/server.mjs`, `npm run demo:k6:smoke` e `npm run demo:k6:load`. Thresholds: `http_req_failed: rate<0.02` e `http_req_duration: p(95)<5000`. A saÃ­da deve ser registrada com data, versÃ£o do k6 e ambiente.
+# F5.2.3 — Plano de testes do portfólio
+
+- Unitário: renderização PT/EN, evidências históricas e ausência de detalhes privados.
+- E2E: rota direta, reload, alternância de idioma, tema persistido, tabela/timeline, Axe e overflow em viewport mobile.
+- Regressão: manter a suíte F4/F5.2.2 existente e a matriz Chromium/Firefox/WebKit.
+- Privacidade: `npm run scan:privacy`; nenhum teste acessa o repositório privado ou seus endpoints.
+- Histórico: 32/32 unitários e 78/78 execuções E2E — 26 cenários lógicos por navegador — são resultados documentados do projeto privado, datados de 30/11/2026; não são reexecutados pela implementação do portfólio.
+- Limitação: capturas e ativos privados não são incorporados; a validação visual será feita somente na página pública sanitizada.

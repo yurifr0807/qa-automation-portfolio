@@ -1,0 +1,16 @@
+export const santiagoCaseStudy = {
+  version: "0.1.0",
+  contentVersion: "1",
+  commit: "e274a8b",
+  evidenceDate: "2026-11-30",
+  reviewedDate: "2026-12-29",
+  unitTests: 32,
+  e2eScenarios: 26,
+  e2eExecutions: 78,
+  browsers: 3,
+  routes: ["home", "itinerary", "map", "finance", "more"],
+  stack: ["React 19", "TypeScript 6", "Vite 8", "Tailwind 4", "Vitest 5", "Playwright 1.65.1"],
+  features: ["itinerary", "activities", "santiago-timezone", "responsive-mobile", "themes"],
+  scenarios: ["functional", "business-rules", "cross-browser", "responsive", "accessibility"],
+  limitations: ["map-planned", "offline-planned", "finance-planned", "private-source"],
+} as const;

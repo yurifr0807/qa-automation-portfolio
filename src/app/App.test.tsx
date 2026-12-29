@@ -121,4 +121,24 @@ describe("F1 application shell", () => {
     expect(screen.getByRole("heading", { name: "Executive summary" })).toBeInTheDocument();
     expect(screen.getByText("CI/CD run #7 passed")).toBeInTheDocument();
   });
+
+  it("renders the Santiago quality case study in both locales without private details", async () => {
+    for (const [path, heading, evidence] of [
+      ["/pt/projects/santiago-trip-2026", "Santiago Trip 2026 — Qualidade e Testes", "32"],
+      ["/en/projects/santiago-trip-2026", "Santiago Trip 2026 — Quality & Testing", "26"],
+    ] as const) {
+      const { unmount } = render(
+        <MemoryRouter initialEntries={[path]}>
+          <App />
+        </MemoryRouter>,
+      );
+      await waitFor(() =>
+        expect(screen.getByRole("heading", { name: heading })).toBeInTheDocument(),
+      );
+      expect(screen.getByRole("table")).toBeInTheDocument();
+      expect(screen.getByText(evidence, { exact: true })).toBeInTheDocument();
+      expect(screen.queryByText(/https?:\/\/|Bearer\s|senha|credencial/i)).toBeNull();
+      unmount();
+    }
+  });
 });

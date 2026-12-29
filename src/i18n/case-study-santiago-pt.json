@@ -1,0 +1,109 @@
+{
+  "labels": {
+    "executive": "Resumo executivo",
+    "context": "Contexto e objetivo",
+    "architecture": "Arquitetura e tecnologias",
+    "features": "Funcionalidades verificadas",
+    "strategy": "Estratégia de qualidade",
+    "rules": "Regras de negócio",
+    "responsive": "Testes responsivos",
+    "timeline": "Linha do tempo da qualidade",
+    "evidence": "Evidências e resultados",
+    "limitations": "Limitações",
+    "lessons": "Lições aprendidas",
+    "privacy": "Privacidade",
+    "source": "Fonte e rastreabilidade",
+    "coverageMatrix": "Matriz de cobertura",
+    "area": "Área",
+    "coverage": "Cobertura",
+    "status": "Resultado"
+  },
+  "back": "Voltar aos projetos",
+  "verifiedScope": "Escopo F1 verificado",
+  "title": "Santiago Trip 2026 — Qualidade e Testes",
+  "summary": "Estudo de caso de engenharia de qualidade sobre uma aplicação privada de planejamento, apresentado com dados de produto sanitizados.",
+  "executive": "A análise combinou leitura de código, documentação, regras de negócio e evidências automatizadas. O resultado público descreve somente o escopo técnico confirmado, sem publicar URL privada, dados pessoais ou detalhes de reservas.",
+  "unitTests": "testes unitários históricos aprovados",
+  "e2eScenarios": "cenários E2E lógicos históricos",
+  "e2eExecutions": "execuções E2E históricas aprovadas",
+  "browsers": "navegadores na matriz cross-browser",
+  "context": "A aplicação foi criada como um companheiro local de itinerário. O conteúdo usa estados explícitos — confirmado, estimado e pendente — para evitar que planejamento seja apresentado como reserva ou execução.",
+  "architecture": "React 19, TypeScript 6, Vite 8 e Tailwind 4 organizam uma SPA com rotas hash, conteúdo tipado e adaptadores locais. Vitest cobre o domínio; Playwright cobre fluxos, temas, teclado, responsividade e cross-browser. A zona IANA America/Santiago é aplicada no domínio de relógio.",
+  "strategy": "A estratégia combina testes de contrato do domínio, validação de navegação e regressão visual/funcional. O escopo histórico é da versão 0.1.0, contentVersion 1, no commit e274a8b; não é uma nova execução feita nesta worktree do portfólio.",
+  "features": [
+    {
+      "title": "Organização do itinerário",
+      "text": "Sete resumos de dia, atividades planejadas, pendências e conflitos apresentados com fonte e status.",
+      "status": "confirmado"
+    },
+    {
+      "title": "Regras de data e fuso",
+      "text": "Contagem, fase da viagem e próxima atividade são calculadas com America/Santiago, sem depender do fuso do aparelho.",
+      "status": "confirmado"
+    },
+    {
+      "title": "Mapas e finanças",
+      "text": "Identificados como pontos de evolução: a rota de mapa e o módulo de gastos ainda não estavam implementados no escopo verificado.",
+      "status": "limitação"
+    },
+    {
+      "title": "Experiência responsiva",
+      "text": "As suítes verificam telas em quatro larguras, dois temas, navegação por teclado, ausência de overflow e auditoria Axe.",
+      "status": "confirmado"
+    }
+  ],
+  "matrix": [
+    {
+      "area": "Domínio",
+      "coverage": "fase, relógio, próxima atividade e datas",
+      "status": "32 testes unitários aprovados"
+    },
+    {
+      "area": "Fluxos",
+      "coverage": "rotas, links diretos, reload e histórico",
+      "status": "E2E aprovado"
+    },
+    {
+      "area": "Qualidade",
+      "coverage": "Axe, teclado, tema e armazenamento",
+      "status": "E2E aprovado"
+    },
+    {
+      "area": "Cross-browser",
+      "coverage": "Chromium, Firefox e WebKit",
+      "status": "26 cenários / 78 execuções aprovadas"
+    }
+  ],
+  "coverageMatrix": "Matriz de cobertura histórica",
+  "area": "Área",
+  "coverage": "Cobertura",
+  "status": "Resultado",
+  "rules": "As regras verificadas incluem não produzir contagem negativa, reconhecer o intervalo da viagem, excluir atividades sem horário da próxima atividade e preservar estados pendentes. Conflitos de fontes são exibidos, não resolvidos por inferência.",
+  "responsive": "A validação responsiva cobriu 320, 390, 430 e 1440 pixels, nos temas claro e escuro. A evidência histórica inclui capturas locais sanitizadas; nenhum ativo privado foi copiado para o portfólio.",
+  "timeline": [
+    {
+      "title": "Modelagem",
+      "text": "domínio tipado para dias, atividades, evidências e fases da viagem.",
+      "status": "confirmado"
+    },
+    {
+      "title": "Automação",
+      "text": "cenários E2E cobrindo rotas, temas, acessibilidade, responsividade e fusos.",
+      "status": "confirmado"
+    },
+    {
+      "title": "Estabilização",
+      "text": "a execução inicial apresentou dois timeouts de criação de página no Firefox com três workers; a configuração foi ajustada para um worker e a execução final foi aprovada.",
+      "status": "confirmado"
+    }
+  ],
+  "evidence": "A documentação local do projeto registra 32/32 testes unitários e 78/78 execuções E2E: 26 cenários lógicos executados em cada um dos três navegadores, após a estabilização. O escopo foi verificado no relatório F1 e no plano de testes, com data de 30/11/2026.",
+  "limitations": "O repositório de origem permanece privado e não é linkado. O mapa, o modo offline e o módulo financeiro estavam planejados para fases posteriores. As métricas são históricas, específicas da versão e do commit informados, e não representam produção nem foram reproduzidas nesta implementação do portfólio.",
+  "lessons": "Separar fatos, hipóteses e pendências melhora a confiabilidade do produto e da evidência. O diagnóstico do ambiente de testes também é parte da qualidade: a mudança para um worker foi registrada como estabilização de execução, sem mascarar falhas.",
+  "privacy": "Detalhes pessoais da viagem, URL privada, endereços, nomes, reservas, documentos, passagens, valores e credenciais foram excluídos. Este caso expõe somente capacidades técnicas e resultados agregados autorizados.",
+  "source": "Fonte: documentação e código local revisados em",
+  "historicalEvidence": "evidência histórica datada de",
+  "version": "versão",
+  "commit": "commit",
+  "notRerun": "A suíte do projeto privado não foi executada novamente nesta worktree."
+}

@@ -196,4 +196,49 @@ test.describe("F4 public static site", () => {
       );
     }
   });
+
+  test("renders the Santiago quality case study in both locales with verified evidence", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    for (const locale of ["pt", "en"] as const) {
+      await page.goto(`${locale}/projects/santiago-trip-2026`);
+      await expect(
+        page.getByRole("heading", {
+          name:
+            locale === "pt"
+              ? "Santiago Trip 2026 — Qualidade e Testes"
+              : "Santiago Trip 2026 — Quality & Testing",
+        }),
+      ).toBeVisible();
+      await expect(page.getByRole("table")).toBeVisible();
+      await expect(
+        page.getByRole("heading", {
+          name: locale === "pt" ? "Estratégia de qualidade" : "Quality strategy",
+        }),
+      ).toBeVisible();
+      await expect(page.getByText(locale === "pt" ? "26" : "32", { exact: true })).toBeVisible();
+      await expect(page.getByText(locale === "pt" ? "78" : "26", { exact: true })).toBeVisible();
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+        390,
+      );
+
+      const results = await new AxeBuilder({ page }).analyze();
+      expect(
+        results.violations.filter((violation) =>
+          ["serious", "critical"].includes(violation.impact ?? ""),
+        ),
+        `${locale} Santiago case study axe violations`,
+      ).toEqual([]);
+
+      await page.reload();
+      await expect(page.locator("html")).toHaveAttribute("lang", locale === "pt" ? "pt-BR" : "en");
+      await page.getByRole("link", { name: locale === "pt" ? /English/ : /Português/ }).click();
+      await expect(page).toHaveURL(
+        locale === "pt"
+          ? /\/en\/projects\/santiago-trip-2026\/?$/
+          : /\/pt\/projects\/santiago-trip-2026\/?$/,
+      );
+    }
+  });
 });

@@ -125,11 +125,27 @@ Conclusão: a F4 está **pronta para revisão**. Todos os checks e evidências p
 
 ## F5 — Evolução Profissional
 
+### Homologação da F5.2.2
+
+A F5.2.2 foi homologada e publicada pelo PR #3, merge commit `4e6096f`, com 8 testes unitários, 36/36 E2E e os jobs quality/deploy aprovados. A correção posterior de formatação em [f4.spec.ts](../e2e/f4.spec.ts) foi enviada na mesma branch, sem alteração de lógica ou infraestrutura.
+
 ### F5.1 — Identidade profissional (concluída e integrada)
 
 Escopo entregue: identidade profissional, apresentação objetiva, contatos confirmados, formação, timeline reutilizável, habilidades categorizadas, suporte condicional a currículo, SEO PT/EN, documentação e testes. A F5.1 foi integrada à `main` pelo PR #1, merge commit `6c9ca17`, com CI/CD #9 aprovado. Currículos permanecem pendentes.
 
 F5.2.2, F5.2.3, F5.2.4, F5.3 e F5.4 não fazem parte desta etapa. A F5.1 não depende das evidências pendentes dos estudos de caso.
+
+### F5.2.3 — Santiago Trip 2026: Software Quality & Testing
+
+Implementação local do estudo de caso bilíngue com escopo público sanitizado. A investigação somente leitura confirmou a aplicação React/TypeScript `0.1.0`, contentVersion 1, commit `e274a8b`, com itinerário, atividades, regras de data/hora em `America/Santiago`, temas e validação responsiva. O mapa, o modo offline e o módulo financeiro estavam planejados, não implementados no escopo verificado.
+
+#### Evidências históricas verificadas
+
+- Fonte: documentação, código e suítes do repositório privado revisados localmente em 29/12/2026; commit `e274a8b`, evidência datada de 30/11/2026.
+- 32/32 testes unitários e 78/78 execuções E2E aprovadas — 26 cenários lógicos por navegador — em Chromium, Firefox e WebKit após a configuração de um worker.
+- A execução inicial registrou dois timeouts de criação de página no Firefox com três workers; a estabilização foi documentada e a execução final foi aprovada.
+- A origem privada não é linkada e nenhum ativo, URL, endereço, nome, reserva, documento, passagem, valor ou credencial foi copiado.
+- As métricas são históricas, específicas da versão/commit e não representam produção; a suíte privada não foi executada novamente nesta worktree.
 
 ### F5.2.1 — Playwright, WebKit & CI/CD (implementação local)
 

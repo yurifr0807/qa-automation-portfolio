@@ -47,3 +47,11 @@
 | F5.2.2-CA04 | k6 possui smoke/load, VUs, ramp-up/ramp-down e thresholds | F522-RF04 |
 | F5.2.2-CA05 | Metas nÃ£o sÃ£o resultados sem evidÃªncia de execuÃ§Ã£o | F522-RF05 |
 | F5.2.2-CA06 | Temas, i18n, acessibilidade, responsividade e bundle preservados | F522-RF06 |
+# F5.2.3 — Critérios de aceitação
+
+- CA-F523-01: página PT e EN renderiza título, resumo, matriz, timeline, evidências e limitações.
+- CA-F523-02: os valores publicados são 32 testes unitários, 26 cenários E2E lógicos e 78 execuções E2E (26 por navegador), vinculados a `0.1.0`, `contentVersion 1`, `e274a8b` e 30/11/2026.
+- CA-F523-03: fatos históricos não são apresentados como execução nova ou desempenho de produção.
+- CA-F523-04: rota, reload, troca de idioma, tema, responsividade e Axe têm cobertura automatizada.
+- CA-F523-05: scanner de privacidade não encontra URL privada, credencial ou dado pessoal não autorizado.
+- CA-F523-06: mapa, offline e finanças permanecem explicitamente como limitações do escopo verificado.
