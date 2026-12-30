@@ -68,16 +68,19 @@ test.describe("F4 public static site", () => {
   });
 
   test("preserves the project route and theme while switching locale", async ({ page }) => {
+    await page.emulateMedia({ colorScheme: "dark" });
     await page.goto("pt/projects/qa-automation-performance");
+    await expect(page.getByRole("heading", { name: "QA Automation & Performance" })).toBeVisible();
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
     await page.getByRole("link", { name: /English/ }).click();
     await expect(page).toHaveURL(/\/en\/projects\/qa-automation-performance\/?$/);
-    await page.evaluate(() => localStorage.setItem("theme", "dark"));
-    await page.reload();
-    await page.getByRole("button", { name: "Toggle theme" }).click();
+    await page.getByRole("button", { name: /theme|tema/i }).click();
     await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+    expect(await page.evaluate(() => localStorage.getItem("theme"))).toBe("light");
     await page.reload({ waitUntil: "domcontentloaded" });
-    await expect(page.getByRole("button", { name: "Toggle theme" })).toBeVisible();
+    await expect(page.getByRole("button", { name: /theme|tema/i })).toBeVisible();
     await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+    expect(await page.evaluate(() => localStorage.getItem("theme"))).toBe("light");
     await expect(page).toHaveURL(/\/en\/projects\/qa-automation-performance\/?$/);
   });
 
@@ -151,13 +154,21 @@ test.describe("F4 public static site", () => {
     page,
   }) => {
     await page.setViewportSize({ width: 390, height: 844 });
+    await page.emulateMedia({ colorScheme: "dark" });
     await page.goto("pt/projects/playwright-webkit-ci-cd");
-    await page.evaluate(() => localStorage.setItem("theme", "dark"));
-    await page.reload();
+    await expect(page.getByRole("heading", { name: "Playwright, WebKit & CI/CD" })).toBeVisible();
     await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+    await page.getByRole("button", { name: /theme|tema/i }).click();
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+    expect(await page.evaluate(() => localStorage.getItem("theme"))).toBe("light");
+    await page.reload({ waitUntil: "domcontentloaded" });
+    await expect(page.getByRole("button", { name: /theme|tema/i })).toBeVisible();
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+    expect(await page.evaluate(() => localStorage.getItem("theme"))).toBe("light");
     await page.getByRole("link", { name: /English/ }).click();
     await expect(page).toHaveURL(/\/en\/projects\/playwright-webkit-ci-cd\/?$/);
     await expect(page.getByRole("heading", { name: "Executive summary" })).toBeVisible();
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
       390,
     );
