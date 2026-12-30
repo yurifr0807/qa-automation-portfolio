@@ -54,15 +54,18 @@ describe("F1 application shell", () => {
     expect(screen.getByText(/cenários Playwright/)).toBeInTheDocument();
   });
 
-  it("does not expose unconfirmed project details", () => {
+  it("renders the Olist API analysis without claiming unverified coverage", async () => {
     render(
       <MemoryRouter initialEntries={["/pt/projects/olist-api"]}>
         <App />
       </MemoryRouter>,
     );
-    expect(screen.getByRole("heading", { name: "Olist API" })).toBeInTheDocument();
-    expect(screen.getByRole("alert")).toHaveTextContent("Conteúdo em validação");
-    expect(screen.queryByText(/cobertura/i)).toBeNull();
+    await waitFor(() =>
+      expect(screen.getByRole("heading", { name: /Olist API/ })).toBeInTheDocument(),
+    );
+    expect(screen.getAllByRole("table")).toHaveLength(2);
+    expect(screen.getByText(/0 arquivos de teste encontrados/)).toBeInTheDocument();
+    expect(screen.getByText(/não contém controllers, services/)).toBeInTheDocument();
   });
 
   it("renders only confirmed professional contact channels", () => {

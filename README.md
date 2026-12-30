@@ -81,3 +81,15 @@ As evidências têm escopos distintos: `99 passed` no commit histórico `b28f88d
 `103 passed, 1 deselected` na reprodução documentada e `112 passed, 11 skipped`
 na execução local em `67c3a58` com Python 3.13.7, sem dados brutos e sem banco
 remoto. A contagem histórica de 93 testes não foi localizada em fonte verificável.
+
+## F5.2.5 — Olist API & Automated API Testing
+
+Estudo bilíngue baseado na análise somente leitura do repositório público `yurifr-dev/olist-api`, versão `1.0.0`, commit `2f488eb`. O código verificado contém models com Bean Validation, repositories Spring Data MongoDB, configuração local e exceções de domínio.
+
+O README descreve controllers, services, importação CSV assíncrona, filtros e regras de integridade, mas essas camadas não estão presentes no commit analisado. Também não há testes JUnit, Mockito, MockMvc ou REST Assured.
+
+Validação local: Java 17.0.16, Maven 3.9.11 e Spring Boot 3.2.5. `mvn test` falhou na compilação em `MongoConfig.java` por uma declaração `throws Exception` incompatível com a dependência atual. Nenhuma conexão MongoDB foi realizada.
+
+Validação experimental em cópia isolada: a remoção exclusiva de `throws Exception` permitiu compilar o projeto. Foram adicionados temporariamente 6 testes JUnit 5 de Bean Validation para os models `Cliente`, `Produto` e `Pedido`, com dados sintéticos; resultado: 6 aprovados, 0 falhas, 0 erros e 0 skips em 19,725 s. Nenhum endpoint REST foi testado, pois controllers e services não existem no commit analisado.
+
+O código reproduzível da validação está em [`docs/evidence/olist-api/ModelValidationTest.java`](docs/evidence/olist-api/ModelValidationTest.java). Para reproduzir sem alterar o repositório original: clone ou copie o commit `2f488eb` para uma pasta isolada, remova `throws Exception` de `MongoConfig.mongoTemplate(...)`, copie o arquivo para `src/test/java/com/olist/api/model/ModelValidationTest.java` e execute `mvn test` com Java 17. A execução usa somente dados sintéticos e não conecta ao MongoDB.

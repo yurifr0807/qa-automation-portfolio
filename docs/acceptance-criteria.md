@@ -64,3 +64,14 @@
 - CA-F524-04: a página é acessível, responsiva, compatível com temas e carregada sob demanda.
 - CA-F524-05: lint, typecheck, testes unitários, privacidade e build permanecem aprovados.
 - CA-F524-06: o projeto original permanece somente leitura e nenhuma operação remota de publicação é feita.
+## F5.2.5 — Critérios de aceitação
+
+- CA-F525-01: as rotas PT/EN renderizam a página Olist API com navegação e lazy loading.
+- CA-F525-02: a página diferencia fatos confirmados, contrato documentado, cenários planejados e execução real.
+- CA-F525-03: commit `2f488eb`, versão `1.0.0`, Java 17, Spring Boot 3.2.5 e Maven 3.9.11 aparecem com escopo.
+- CA-F525-04: a matriz de endpoints não apresenta como implementados os controllers/services ausentes.
+- CA-F525-05: o resultado de `mvn test` registra a falha real de compilação e não declara testes aprovados.
+- CA-F525-06: o estudo registra que a correção experimental removeu apenas `throws Exception` em uma cópia isolada.
+- CA-F525-07: o estudo registra 6 testes de Bean Validation aprovados, sem conexão a MongoDB e sem alegar cobertura REST.
+- CA-F525-06: a rota passa por renderização PT/EN, reload, acessibilidade, responsividade e privacidade.
+- CA-F525-07: nenhum dado pessoal, credential, connection string, dataset ou repositório original é modificado/publicado.

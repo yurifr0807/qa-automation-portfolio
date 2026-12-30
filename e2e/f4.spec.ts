@@ -23,10 +23,23 @@ test.describe("F4 public static site", () => {
     );
   });
 
-  test("does not render pending inventory projects in production", async ({ page }) => {
+  test("renders the Olist API analysis in both locales with verified limitations", async ({
+    page,
+  }) => {
     const response = await page.goto("pt/projects/olist-api");
     expect(response?.status()).toBe(200);
-    await expect(page.getByRole("heading", { name: "Página não encontrada" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: /Olist API/ })).toBeVisible();
+    await expect(page.getByRole("table")).toHaveCount(2);
+    await expect(page.getByText(/0 arquivos de teste encontrados/)).toBeVisible();
+    const results = await new AxeBuilder({ page }).analyze();
+    expect(
+      results.violations.filter((violation) =>
+        ["serious", "critical"].includes(violation.impact ?? ""),
+      ),
+    ).toEqual([]);
+    await page.getByRole("link", { name: /English/ }).click();
+    await expect(page).toHaveURL(/\/en\/projects\/olist-api\/?$/);
+    await expect(page.getByRole("heading", { name: /Olist API/ })).toBeVisible();
   });
 
   test("has no serious or critical axe violations on the public pages", async ({ page }) => {

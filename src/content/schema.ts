@@ -36,5 +36,6 @@ export type Project = {
     | "webkit-case-study"
     | "performance-case-study"
     | "santiago-case-study"
-    | "big-data-quality-case-study";
+    | "big-data-quality-case-study"
+    | "olist-api-case-study";
 };

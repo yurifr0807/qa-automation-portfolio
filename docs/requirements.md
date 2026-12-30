@@ -70,3 +70,14 @@ Formulário de contato (exigiria backend), status de disponibilidade, barras de 
 - REQ-F524-04: publicar somente métricas com fonte, commit, data, ambiente e escopo.
 - REQ-F524-05: preservar temas, acessibilidade, responsividade, orçamento de bundle e privacidade.
 - REQ-F524-06: não modificar o projeto original, não acessar produção e não executar Terraform apply.
+## F5.2.5 — Olist API & Automated API Testing
+
+- REQ-F525-01: apresentar uma página PT/EN lazy-loaded sobre a análise verificável do repositório público Olist API.
+- REQ-F525-02: diferenciar implementação presente, contrato do README, cenários executados e cenários apenas planejados.
+- REQ-F525-03: registrar commit, versão, Java, Spring Boot, Maven e resultado real de `mvn test` sem inventar cobertura.
+- REQ-F525-09: diferenciar o estado original, o defeito de compilação e a correção experimental realizada somente em cópia isolada.
+- REQ-F525-10: registrar os 6 testes de Bean Validation executados nos models, sem declarar testes de endpoints REST.
+- REQ-F525-04: descrever models, repositories, MongoDB, validações e exceções sem publicar credenciais, datasets ou conexões remotas.
+- REQ-F525-05: cobrir CRUD, integridade, validação, filtros, importação e contratos como estratégia proposta quando não executáveis.
+- REQ-F525-06: preservar temas, acessibilidade, responsividade, lazy loading, i18n e orçamento de bundle.
+- REQ-F525-07: não modificar o repositório original, não conectar a produção e não iniciar F5.3/F5.4.

@@ -30,6 +30,11 @@ const BigDataQualityCaseStudyPage = lazy(() =>
     default: module.BigDataQualityCaseStudyPage,
   })),
 );
+const OlistApiCaseStudyPage = lazy(() =>
+  import("../features/projects/OlistApiCaseStudyPage").then((module) => ({
+    default: module.OlistApiCaseStudyPage,
+  })),
+);
 
 type Locale = "pt" | "en";
 type Copy = typeof pt;
@@ -189,6 +194,10 @@ export function App() {
           ) : project.kind === "big-data-quality-case-study" ? (
             <Suspense fallback={<section className="project-page section-wrap" aria-busy="true" />}>
               <BigDataQualityCaseStudyPage locale={locale} />
+            </Suspense>
+          ) : project.kind === "olist-api-case-study" ? (
+            <Suspense fallback={<section className="project-page section-wrap" aria-busy="true" />}>
+              <OlistApiCaseStudyPage locale={locale} />
             </Suspense>
           ) : (
             <ProjectPage project={project} copy={copy.projects} locale={locale} />
