@@ -72,6 +72,17 @@ Hero, Sobre (PT/EN), descrições SEO (PT/EN), estudos de caso (PT/EN).
 | 32 unit / 26 cenários E2E / 78 execuções / 3 navegadores | confirmado histórico | plano de testes e relatório F1, 30/11/2026, `e274a8b` |
 | Mapa, offline e finanças | limitação | marcados como planejados/não implementados |
 | URL privada, nomes, endereço, reservas, documentos, passagens e valores | excluído | regra de privacidade |
+## F5.3 — Inventário do dashboard
+
+| Item | Status | Fonte/escopo |
+|---|---|---|
+| 5 estudos de caso | confirmado | catálogo tipado local |
+| 10 testes unitários, 14 cenários e 42 execuções E2E | confirmado | snapshot homologado da F5.2.5/CI #22 |
+| 7 testes da API demonstrativa | local | `demo/qa-automation-performance/api.spec.ts` |
+| Smoke/load k6 | local | execuções de 29/12/2026, API sintética em memória |
+| Lighthouse e bundle | histórico/local | roadmap e build local; não atribuídos automaticamente ao commit atual |
+| URL privada, traces brutos, credenciais e caminhos locais | excluído | regra de privacidade |
+
 ## F5.2.5 — Inventário Olist API
 
 | Conteúdo | Status | Fonte/escopo |

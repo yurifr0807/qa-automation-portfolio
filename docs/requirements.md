@@ -70,6 +70,15 @@ Formulário de contato (exigiria backend), status de disponibilidade, barras de 
 - REQ-F524-04: publicar somente métricas com fonte, commit, data, ambiente e escopo.
 - REQ-F524-05: preservar temas, acessibilidade, responsividade, orçamento de bundle e privacidade.
 - REQ-F524-06: não modificar o projeto original, não acessar produção e não executar Terraform apply.
+## F5.3 — Quality Engineering Dashboard
+
+- REQ-F53-01: disponibilizar `/pt/quality/` e `/en/quality/` como rotas estáticas lazy-loaded.
+- REQ-F53-02: centralizar evidências tipadas com projeto, métrica, valor, data, versão, ferramenta, ambiente, fonte, escopo, limitação e status.
+- REQ-F53-03: diferenciar cenários E2E lógicos de execuções nos três navegadores, sem somar resultados de projetos diferentes.
+- REQ-F53-04: identificar resultados locais, históricos e demonstrativos; métricas k6 não são SLAs.
+- REQ-F53-05: apresentar matriz dos cinco estudos e quality gates sem consulta a APIs externas em runtime.
+- REQ-F53-06: preservar i18n, temas, acessibilidade, responsividade, reduced motion, privacidade e bundle de até 256 kB.
+
 ## F5.2.5 — Olist API & Automated API Testing
 
 - REQ-F525-01: apresentar uma página PT/EN lazy-loaded sobre a análise verificável do repositório público Olist API.

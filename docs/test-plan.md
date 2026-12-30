@@ -118,6 +118,15 @@ Comandos: `npm run demo:test`, `node demo/qa-automation-performance/server.mjs`,
 - Privacidade: `npm run scan:privacy`; nenhum teste acessa o repositório privado ou seus endpoints.
 - Histórico: 32/32 unitários e 78/78 execuções E2E — 26 cenários lógicos por navegador — são resultados documentados do projeto privado, datados de 30/11/2026; não são reexecutados pela implementação do portfólio.
 - Limitação: capturas e ativos privados não são incorporados; a validação visual será feita somente na página pública sanitizada.
+# F5.3 — Plano de testes do Quality Engineering Dashboard
+
+- Unitário: renderização PT/EN, overview, tabela de projetos, fontes e limitações; verificar que 14 cenários não são apresentados como 42 cenários.
+- E2E: abrir `/pt/quality/` e `/en/quality/`, recarregar, trocar tema, validar links internos, tabelas, teclado e viewport de 320/390 px.
+- Acessibilidade: executar axe e verificar headings, caption de tabela, foco visível e navegação sem dependência de mouse.
+- Privacidade: garantir ausência de URL privada, credenciais, traces, caminhos locais e requisições externas automáticas.
+- Integridade: validar que cada métrica possui fonte/escopo/status e que k6 é descrito como API sintética em memória, não como produção.
+- Performance: build estático, bundle de até 256 kB e Lighthouse PT/EN na saída de produção; resultados antigos permanecem históricos.
+
 # F5.2.5 — Plano de testes Olist API
 
 - Unidade: renderização da página PT/EN, matriz de endpoints, evidências e ausência de alegações de cobertura.

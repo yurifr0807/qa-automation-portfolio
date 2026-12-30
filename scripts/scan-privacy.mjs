@@ -13,6 +13,7 @@ const approvedUrls = new Set([
   "https://www.linkedin.com/in/yuri-figueiredo-864189240/",
   "https://github.com/microsoft/playwright/issues/37766",
   "https://github.com/microsoft/playwright/issues/43949",
+  "https://github.com/yurifr0807/qa-automation-portfolio/actions/runs/52755825109",
 ]);
 async function filesIn(directory) {
   try {

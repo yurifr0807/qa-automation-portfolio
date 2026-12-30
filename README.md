@@ -82,6 +82,12 @@ As evidências têm escopos distintos: `99 passed` no commit histórico `b28f88d
 na execução local em `67c3a58` com Python 3.13.7, sem dados brutos e sem banco
 remoto. A contagem histórica de 93 testes não foi localizada em fonte verificável.
 
+## F5.3 — Quality Engineering Dashboard
+
+O dashboard estático está disponível em `/pt/quality/` e `/en/quality/`. Ele consolida um snapshot tipado de evidências, separando 14 cenários E2E de 42 execuções nos três navegadores, resultados locais da API sintética/k6, evidências históricas e limitações. Nenhuma API externa é consultada em runtime.
+
+O painel não é monitoramento em tempo real e não transforma resultados da demonstração em SLA. A origem, data, versão, ambiente e escopo permanecem visíveis quando disponíveis; resultados Lighthouse antigos continuam marcados como históricos.
+
 ## F5.2.5 — Olist API & Automated API Testing
 
 Estudo bilíngue baseado na análise somente leitura do repositório público `yurifr-dev/olist-api`, versão `1.0.0`, commit `2f488eb`. O código verificado contém models com Bean Validation, repositories Spring Data MongoDB, configuração local e exceções de domínio.

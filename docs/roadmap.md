@@ -251,3 +251,19 @@ Estudo bilíngue baseado no repositório público `yurifr-dev/olist-api`, analis
 O contrato do README menciona CRUD, controllers, services, filtros, importação assíncrona e integridade referencial, mas essas implementações e testes não existem no commit verificado. `mvn test` foi executado com Java 17.0.16 e Maven 3.9.11 e falhou na compilação de `MongoConfig` por `throws Exception` incompatível com o método sobrescrito. Nenhuma conexão MongoDB foi feita.
 
 Investigação complementar: em cópia isolada, a correção mínima foi remover `throws Exception` da assinatura sobrescrita. Seis testes JUnit 5 de Bean Validation foram executados sobre os três models, com dados sintéticos: 6 passed, 0 failures, 0 errors e 0 skipped em 19,725 s. Este resultado não cobre endpoints REST; controllers e services permanecem ausentes no commit original.
+
+### F5.3 — Quality Engineering Dashboard
+
+As homologações da F5.2.5 e do hotfix de persistência de tema precedem esta
+fase. A evidência histórica do CI/CD #22 foi verificada na execução pública em
+30/12/2026, no commit `4888c0d`: 10/10 testes unitários, 42/42 execuções E2E,
+Chromium 14/14, Firefox 14/14, WebKit 14/14, quality aprovado e deploy
+aprovado. Fonte: https://github.com/yurifr0807/qa-automation-portfolio/actions/runs/52755825109.
+
+O snapshot local da F5.3 registra 12 testes unitários, 16 cenários Chromium,
+48 execuções previstas na matriz de três navegadores, demo API 7/7, Lighthouse
+PT/EN com performance 97, acessibilidade 100 e CLS 0, e bundle principal de
+248,86 kB. O Chromium local obteve 16/16; 48/48 permanece pendente da
+homologação no CI e não é apresentado como aprovado. Firefox e WebKit mantêm a
+limitação ambiental local documentada. O dashboard é um snapshot estático e
+não consulta Actions nem APIs externas em runtime.

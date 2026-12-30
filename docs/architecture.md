@@ -34,6 +34,8 @@ qa-automation-portfolio/
 - **Tema sem flash:** script inline mínimo no `<head>` define `data-theme` antes da pintura.
 - **Hospedagem estática:** GitHub Pages é a decisão adotada. Como não há rewrite nativo garantido para rotas profundas, o build deve produzir `404.html` e entradas HTML estáticas para `/pt/`, `/en/` e cada rota pública de projeto. A abertura direta e o recarregamento dessas rotas fazem parte do plano E2E.
 - **SEO por rota:** geração estática no build para as páginas públicas, com meta tags específicas por rota. Isso é compatível com React + Vite + React Router desde que o build execute uma etapa de geração/pré-renderização e preserve a navegação client-side; a escolha da ferramenta e a validação do output ficam para a implementação, não para a F0.
+- **Quality dashboard:** `src/content/qualityDashboard.ts` concentra o modelo tipado e as evidências; `src/i18n/quality-dashboard-*.json` concentra textos PT/EN; a página não consulta serviços externos.
+- **Dashboard routes:** `/pt/quality/` e `/en/quality/` são incluídas na geração estática e carregam o conteúdo sob demanda.
 - **Code blocks:** realce em build-time (Shiki) ou highlighter leve; comparar bundle na F2.
 
 ## Tipo de projeto (resumo)

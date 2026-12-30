@@ -64,6 +64,16 @@
 - CA-F524-04: a página é acessível, responsiva, compatível com temas e carregada sob demanda.
 - CA-F524-05: lint, typecheck, testes unitários, privacidade e build permanecem aprovados.
 - CA-F524-06: o projeto original permanece somente leitura e nenhuma operação remota de publicação é feita.
+## F5.3 — Critérios de aceitação
+
+- CA-F53-01: `/pt/quality/` e `/en/quality/` renderizam o dashboard com navegação, reload e lazy loading.
+- CA-F53-02: o overview diferencia 14 cenários lógicos de 42 execuções nos três navegadores.
+- CA-F53-03: cada evidência exibe status, data, versão, ferramenta, ambiente, fonte, escopo e limitação quando disponíveis.
+- CA-F53-04: API/performance identifica a API sintética local e separa falhas HTTP de checks funcionais.
+- CA-F53-05: a matriz liga os cinco estudos a rotas internas, sem publicar URL privada do Santiago Trip ou dados sensíveis.
+- CA-F53-06: a página funciona em PT/EN, temas claro/escuro, 320/390 px, teclado e axe sem violações sérias/críticas.
+- CA-F53-07: o dashboard não realiza requisições externas em runtime e permanece dentro do orçamento de bundle.
+
 ## F5.2.5 — Critérios de aceitação
 
 - CA-F525-01: as rotas PT/EN renderizam a página Olist API com navegação e lazy loading.
