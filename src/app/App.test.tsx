@@ -165,4 +165,40 @@ describe("F1 application shell", () => {
       unmount();
     }
   });
+
+  it("renders the quality dashboard with separated scenarios and executions", async () => {
+    render(
+      <MemoryRouter initialEntries={["/pt/quality/"]}>
+        <App />
+      </MemoryRouter>,
+    );
+    await waitFor(() =>
+      expect(
+        screen.getByRole("heading", { name: "Quality Engineering Dashboard" }),
+      ).toBeInTheDocument(),
+    );
+    expect(screen.getAllByText("14", { exact: true }).length).toBeGreaterThan(0);
+    expect(screen.getAllByText("42", { exact: true }).length).toBeGreaterThan(0);
+    expect(screen.getByRole("table")).toBeInTheDocument();
+    expect(screen.getByText(/Snapshot estático/)).toBeInTheDocument();
+  });
+
+  it("renders the quality dashboard in English and keeps case-study links", async () => {
+    render(
+      <MemoryRouter initialEntries={["/en/quality/"]}>
+        <App />
+      </MemoryRouter>,
+    );
+    await waitFor(() =>
+      expect(
+        screen.getByRole("heading", { name: "Quality Engineering Dashboard" }),
+      ).toBeInTheDocument(),
+    );
+    expect(screen.getByText("logical E2E scenarios")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "QA Automation & Performance" })).toHaveAttribute(
+      "href",
+      "/en/projects/qa-automation-performance",
+    );
+    expect(screen.getByText(/Static snapshot/)).toBeInTheDocument();
+  });
 });

@@ -35,6 +35,11 @@ const OlistApiCaseStudyPage = lazy(() =>
     default: module.OlistApiCaseStudyPage,
   })),
 );
+const QualityDashboardPage = lazy(() =>
+  import("../features/quality/QualityDashboardPage").then((module) => ({
+    default: module.QualityDashboardPage,
+  })),
+);
 
 type Locale = "pt" | "en";
 type Copy = typeof pt;
@@ -58,7 +63,8 @@ export function App() {
     ? projects.filter((item) => item.status !== "pending")
     : projects;
   const isHome = /^\/(pt|en)\/?$/.test(location.pathname);
-  const isNotFound = !isHome && !project;
+  const isQuality = /^\/(pt|en)\/quality\/?$/.test(location.pathname);
+  const isNotFound = !isHome && !project && !isQuality;
   const basePath = import.meta.env.BASE_URL;
   const [theme, setTheme] = useState<"dark" | "light">(
     () => (document.documentElement.dataset.theme as "dark" | "light") || "dark",
@@ -147,6 +153,9 @@ export function App() {
               {copy.nav[section]}
             </a>
           ))}
+          <Link className="quality-nav-link" to={`/${locale}/quality/`} onClick={closeMenu}>
+            {locale === "pt" ? "Qualidade" : "Quality"}
+          </Link>
         </nav>
         <div className="header-actions">
           <Link
@@ -178,6 +187,10 @@ export function App() {
               {copy.projects.back}
             </Link>
           </section>
+        ) : isQuality ? (
+          <Suspense fallback={<section className="project-page section-wrap" aria-busy="true" />}>
+            <QualityDashboardPage locale={locale} />
+          </Suspense>
         ) : project ? (
           project.kind === "webkit-case-study" ? (
             <Suspense fallback={<section className="project-page section-wrap" aria-busy="true" />}>

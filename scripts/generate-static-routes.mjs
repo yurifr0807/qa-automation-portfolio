@@ -8,6 +8,8 @@ const template = await readFile(path.join(distRoot, "index.html"), "utf8");
 const routes = [
   "/pt/",
   "/en/",
+  "/pt/quality/",
+  "/en/quality/",
   "/pt/projects/qa-automation-performance/",
   "/en/projects/qa-automation-performance/",
   "/pt/projects/playwright-webkit-ci-cd/",
