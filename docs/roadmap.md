@@ -244,3 +244,10 @@ Vazamento de dados de empregador; SEO em SPA; estudos de caso rasos sem material
 
 ## Dados a confirmar
 Links GitHub/LinkedIn, período/atividades na TCM-BA e anteriores, currículo, e-mail público, evidência dos 93 testes, testes no Olist, capturas do Santiago Trip, hospedagem/domínio.
+### F5.2.5 — Olist API & Automated API Testing (implementação local)
+
+Estudo bilíngue baseado no repositório público `yurifr-dev/olist-api`, analisado em 30/12/2026 no commit `2f488eb`, versão `1.0.0`. A análise confirmou Java 17, Spring Boot 3.2.5, Maven, Spring Data MongoDB, três models, três repositories, validações de domínio e exceções declaradas.
+
+O contrato do README menciona CRUD, controllers, services, filtros, importação assíncrona e integridade referencial, mas essas implementações e testes não existem no commit verificado. `mvn test` foi executado com Java 17.0.16 e Maven 3.9.11 e falhou na compilação de `MongoConfig` por `throws Exception` incompatível com o método sobrescrito. Nenhuma conexão MongoDB foi feita.
+
+Investigação complementar: em cópia isolada, a correção mínima foi remover `throws Exception` da assinatura sobrescrita. Seis testes JUnit 5 de Bean Validation foram executados sobre os três models, com dados sintéticos: 6 passed, 0 failures, 0 errors e 0 skipped em 19,725 s. Este resultado não cobre endpoints REST; controllers e services permanecem ausentes no commit original.

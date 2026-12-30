@@ -85,9 +85,10 @@ export default function () {
   },
   {
     slug: "olist-api",
-    featured: false,
-    status: "pending",
-    stack: ["API Testing"],
+    featured: true,
+    status: "confirmed",
+    kind: "olist-api-case-study",
+    stack: ["Java 17", "Spring Boot 3.2.5", "MongoDB", "Maven"],
     titleKey: "olistApi",
     summaryKey: "olistApiSummary",
     sections: {

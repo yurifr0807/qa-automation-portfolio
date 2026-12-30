@@ -72,3 +72,16 @@ Hero, Sobre (PT/EN), descrições SEO (PT/EN), estudos de caso (PT/EN).
 | 32 unit / 26 cenários E2E / 78 execuções / 3 navegadores | confirmado histórico | plano de testes e relatório F1, 30/11/2026, `e274a8b` |
 | Mapa, offline e finanças | limitação | marcados como planejados/não implementados |
 | URL privada, nomes, endereço, reservas, documentos, passagens e valores | excluído | regra de privacidade |
+## F5.2.5 — Inventário Olist API
+
+| Conteúdo | Status | Fonte/escopo |
+|---|---|---|
+| Projeto acadêmico Olist API | confirmado | repositório público, commit `2f488eb`, analisado em 30/12/2026 |
+| Versão e stack | confirmado | `1.0.0`, Java 17, Spring Boot 3.2.5, Maven 3.9.11 |
+| Models e repositories MongoDB | confirmado | nove classes Java presentes no commit |
+| Controllers, services e importação CSV | não implementado no commit | descritos no README, ausentes no código |
+| Testes JUnit/Mockito/MockMvc/REST Assured | não encontrados | `src/test` ausente |
+| Resultado `mvn test` | falha de compilação | `MongoConfig.mongoTemplate` declara `throws Exception` incompatível |
+| Correção experimental | verificada em cópia isolada | remoção de `throws Exception`; não altera o repositório original |
+| Testes experimentais | 6 passed, 0 failed, 0 errors, 0 skipped | Bean Validation dos models com dados sintéticos; sem REST/MongoDB |
+| Dados, credenciais e conexão remota | excluído | privacidade e escopo somente local |

@@ -118,3 +118,15 @@ Comandos: `npm run demo:test`, `node demo/qa-automation-performance/server.mjs`,
 - Privacidade: `npm run scan:privacy`; nenhum teste acessa o repositório privado ou seus endpoints.
 - Histórico: 32/32 unitários e 78/78 execuções E2E — 26 cenários lógicos por navegador — são resultados documentados do projeto privado, datados de 30/11/2026; não são reexecutados pela implementação do portfólio.
 - Limitação: capturas e ativos privados não são incorporados; a validação visual será feita somente na página pública sanitizada.
+# F5.2.5 — Plano de testes Olist API
+
+- Unidade: renderização da página PT/EN, matriz de endpoints, evidências e ausência de alegações de cobertura.
+- E2E: rota direta, reload, alternância de idioma, tema, responsividade, Axe e integridade do conteúdo publicado.
+- Privacidade: scanner sem credenciais, connection strings, datasets, dados pessoais ou URLs operacionais.
+- Análise fonte: confrontar README, estrutura Java, `pom.xml`, configuração MongoDB e histórico Git.
+- Execução externa: `mvn test` em cópia isolada, com Java 17.0.16, Maven 3.9.11 e repositório Maven local temporário.
+- Resultado confirmado: compilação falhou em `MongoConfig.java`; não há testes automatizados no projeto e nenhuma conexão MongoDB foi realizada.
+- Validação complementar em cópia isolada: removida somente a cláusula `throws Exception` da sobrescrita; 6 testes JUnit 5 de Bean Validation dos models passaram (0 falhas, 0 erros, 0 skips, 19,725 s). A execução não iniciou Spring/MongoDB e não testou endpoints REST.
+- Reprodução: usar o commit `2f488eb` em uma cópia isolada, aplicar a correção mínima na assinatura de `MongoConfig.mongoTemplate(...)`, copiar [`docs/evidence/olist-api/ModelValidationTest.java`](../docs/evidence/olist-api/ModelValidationTest.java) para `src/test/java/com/olist/api/model/` e executar `mvn test` com Java 17.
+- Cenários planejados: CRUD, 400/404/409/422, integridade referencial, filtros, importação CSV, contratos JSON e registros inválidos.
+- Limitação: cenários HTTP não são executáveis enquanto controllers/services não existirem no commit analisado.
